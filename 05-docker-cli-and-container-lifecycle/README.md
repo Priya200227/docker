@@ -1,5 +1,13 @@
 # 05. Docker CLI and Container Lifecycle
 
+> [!NOTE]
+>
+> **Section:** Docker — CLI and Container Lifecycle
+>
+> **Purpose:** Practise everyday Docker commands to build, pull, run, inspect, debug, stop and remove images and containers safely.
+
+[← Back to Docker Repository](../README.md)
+
 This chapter is the practical command reference. Run each command with a small disposable image before using it on an application or database.
 
 ## 1. Check Docker
@@ -133,4 +141,7 @@ Inspect what you are deleting before confirming. Never run broad prune commands 
 - Apna College — Docker Commands Cheat Sheet, pages 1–4
 - Cloud X Berry — Docker troubleshooting video
 
-[← Back to Docker Repository](../README.md)
+---
+
+**← Previous:** [Dockerfile and Image Building](../04-dockerfile-and-image-building/README.md)  
+**Next →:** [Volumes and Storage](../06-volumes-and-storage/README.md)
