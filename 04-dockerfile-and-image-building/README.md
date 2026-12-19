@@ -1,5 +1,13 @@
 # 04. Dockerfile and Image Building
 
+> [!NOTE]
+>
+> **Section:** Docker — Dockerfiles and Image Building
+>
+> **Purpose:** Learn Dockerfile instructions, build context, .dockerignore, layer caching, multi-stage builds and safe image construction.
+
+[← Back to Docker Repository](../README.md)
+
 ## 1. What is a Dockerfile?
 
 A Dockerfile is a text file containing instructions for building an image. Docker reads the instructions and uses the build context to produce an image.
@@ -222,4 +230,7 @@ References: [Build secrets](https://docs.docker.com/build/building/secrets/).
 - Codebasics — Docker Cheat Sheet, page 2
 - ByteMonk — Docker in 2026: layer ordering, non-root users and image hardening
 
-[← Back to Docker Repository](../README.md)
+---
+
+**← Previous:** [Images, Containers and Registries](../03-images-containers-and-registries/README.md)  
+**Next →:** [Docker CLI and Container Lifecycle](../05-docker-cli-and-container-lifecycle/README.md)
