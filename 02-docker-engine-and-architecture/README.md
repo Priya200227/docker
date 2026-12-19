@@ -80,7 +80,7 @@ An image is not a running process; a container is the runtime instance.
 
 On Windows, Docker Desktop commonly uses WSL 2 or another supported backend. See the official installation guidance rather than following old OS-specific commands copied from an outdated tutorial.
 
-Reference: [Install Docker Desktop on Windows](https://docs.docker.com/desktop/setup/install/windows-install/).
+Reference: [Install Docker Desktop on Windows](https://docs.docker.com/desktop/setup/install/windows-install/)
 
 ## 5. Useful inspection commands
 
@@ -118,5 +118,4 @@ If the CLI cannot connect to the daemon, check that Docker Desktop/Engine is run
 
 ---
 
-**← Previous:** [Docker Fundamentals](../01-docker-fundamentals/README.md)  
-**Next →:** [Images, Containers and Registries](../03-images-containers-and-registries/README.md)
+**← Previous:** [Docker Fundamentals](../01-docker-fundamentals/README.md) | **Next →:** [Images, Containers and Registries](../03-images-containers-and-registries/README.md)
