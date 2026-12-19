@@ -38,9 +38,9 @@ A container is an **isolated process with the files, configuration and dependenc
 
 ### Important Windows/macOS note
 
-A Linux container still needs a Linux kernel. On Windows and macOS, Docker Desktop commonly provides a lightweight Linux environment/VM behind the scenes. On Windows, Docker Desktop's WSL 2 backend is a common setup. The container shares that Linux kernel; it does not bundle a separate kernel inside every container.
+A Linux container still needs a Linux kernel. On Windows and macOS, Docker Desktop commonly provides a lightweight Linux environment/VM behind the scenes. On Windows, Docker Desktop commonly uses WSL 2 as its backend. The container shares that Linux kernel; it doesn't bundle a separate kernel in each container.
 
-Reference: [Docker Desktop with WSL 2](https://docs.docker.com/desktop/features/wsl/).
+Reference: [Docker Desktop with WSL 2](https://docs.docker.com/desktop/features/wsl/)
 
 ## 3. How does Docker isolate containers?
 
