@@ -1,5 +1,13 @@
 # 11. Docker Troubleshooting and Command Cheatsheet
 
+> [!NOTE]
+>
+> **Section:** Docker — Troubleshooting and Revision
+>
+> **Purpose:** Diagnose Docker build, container startup, application, network and storage failures using logs, inspection tools and a concise command reference.
+
+[← Back to Docker Repository](../README.md)
+
 ## 1. Debug in stages
 
 A Dockerized application has a sequence of stages:
@@ -135,4 +143,7 @@ Understand what each command removes before confirming. In particular, volume cl
 - Codebasics — Docker Cheat Sheet, pages 1–3
 - Apna College — Docker Commands Cheat Sheet, pages 1–4
 
-[← Back to Docker Repository](../README.md)
+---
+
+**← Previous:** [Docker Security and Best Practices](../10-security-and-best-practices/README.md)  
+**Next →:** End of the current Docker learning path
