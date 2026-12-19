@@ -100,11 +100,11 @@ A registry lets you share/pull images. Volumes preserve data outside a container
 
 ## References
 
-- [What is a container? — Docker Docs](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/)
+- [What is a container? - Docker Docs](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/)
 - [Docker Desktop WSL 2 backend](https://docs.docker.com/desktop/features/wsl/)
 - [Resource constraints](https://docs.docker.com/engine/containers/resource_constraints/)
-- Harshita Verma — [What Is Docker, Really?](https://youtu.be/wfyTgcmXSgc)
-- Tech With Diego — [What Is Docker in 4 Minutes](https://youtu.be/1fL54Q-wa54)
-- CampusX — Introduction to Docker PDF (uploaded study reference)
+- Harshita Verma - [What Is Docker, Really?](https://youtu.be/wfyTgcmXSgc)
+- Tech With Diego - [What Is Docker in 4 Minutes](https://youtu.be/1fL54Q-wa54)
+- CampusX - Introduction to Docker PDF (uploaded study reference)
 
 [← Back to Docker Repository](../README.md)
