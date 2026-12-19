@@ -1,4 +1,4 @@
-# 01. Docker Fundamentals
+# Docker Fundamentals
 
 ## 1. What is Docker?
 
