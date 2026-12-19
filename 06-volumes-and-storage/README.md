@@ -1,5 +1,13 @@
 # 06. Volumes and Storage
 
+> [!NOTE]
+>
+> **Section:** Docker — Volumes and Storage
+>
+> **Purpose:** Understand the container writable layer, named volumes, bind mounts and tmpfs, and choose the right storage for persistent or temporary data.
+
+[← Back to Docker Repository](../README.md)
+
 ## 1. Why storage needs special attention
 
 A container has a writable layer on top of the read-only image layers. Files written only to that writable layer belong to the container and disappear when the container is removed.
@@ -128,4 +136,7 @@ Compose creates and manages the named volume. Recreating the database container 
 - Apna College — Docker Commands Cheat Sheet, pages 3–4
 - Ansh Lamba — Docker Tutorial, Volume project
 
-[← Back to Docker Repository](../README.md)
+---
+
+**← Previous:** [Docker CLI and Container Lifecycle](../05-docker-cli-and-container-lifecycle/README.md)  
+**Next →:** [Docker Networking](../07-docker-networking/README.md)
