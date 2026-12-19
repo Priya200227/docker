@@ -34,7 +34,6 @@ A container is an **isolated process with the files, configuration and dependenc
 
 <figure>
   <img src="../assets/diagrams/01-containers-vs-virtual-machines.svg" alt="Containers compared with virtual machines" width="100%">
-  <figcaption>Container and VM architecture comparison.</figcaption>
 </figure>
 
 ### Important Windows/macOS note
