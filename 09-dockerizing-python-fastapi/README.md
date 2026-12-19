@@ -1,5 +1,13 @@
 # 09. Dockerizing Python and FastAPI with PostgreSQL
 
+> [!NOTE]
+>
+> **Section:** Docker — Python and FastAPI Project
+>
+> **Purpose:** Apply Dockerfiles, Compose, internal service networking, PostgreSQL healthchecks, environment configuration and persistent database volumes in a practical API stack.
+
+[← Back to Docker Repository](../README.md)
+
 This chapter combines the fundamentals: Dockerfile, image building, non-root runtime, Compose services, internal networking, environment variables, healthchecks and a named database volume.
 
 ## 1. Target architecture
@@ -271,4 +279,7 @@ docker compose down -v
 - Codebasics — Dockerizing a Python/RAG application
 - Ansh Lamba — Dockerizing Python apps and Compose project
 
-[← Back to Docker Repository](../README.md)
+---
+
+**← Previous:** [Docker Compose](../08-docker-compose/README.md)  
+**Next →:** [Docker Security and Best Practices](../10-security-and-best-practices/README.md)
