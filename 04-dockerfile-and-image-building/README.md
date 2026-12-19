@@ -1,0 +1,225 @@
+# 04. Dockerfile and Image Building
+
+## 1. What is a Dockerfile?
+
+A Dockerfile is a text file containing instructions for building an image. Docker reads the instructions and uses the build context to produce an image.
+
+```text
+Dockerfile + build context
+          |
+       docker build
+          |
+       Docker image
+          |
+       docker run
+          |
+       Container
+```
+
+<figure>
+  <img src="../assets/diagrams/04-dockerfile-build-cache.svg" alt="Dockerfile instructions, image layers, cache and multi-stage build workflow" width="100%">
+  <figcaption>How Docker builds, caches and runs an image.</figcaption>
+</figure>
+
+## 2. Common Dockerfile instructions
+
+| Instruction | Purpose | Important detail |
+|---|---|---|
+| `FROM` | Selects a base image | Start a stage; often pin a version |
+| `WORKDIR` | Sets working directory | Creates the directory if needed |
+| `COPY` | Copies files from build context | Preferred for ordinary file copying |
+| `ADD` | Copy plus special features | Can extract local tar archives or fetch URLs; use only when needed |
+| `RUN` | Executes a command during build | Commonly installs packages; filesystem changes are captured in image layers |
+| `ENV` | Sets environment variables | Values persist as image configuration and are available at runtime |
+| `ARG` | Build-time variable | Not a safe way to pass secrets |
+| `EXPOSE` | Documents the container port | Does **not** publish a host port |
+| `CMD` | Default command/arguments at container start | Easily replaced by arguments to `docker run` |
+| `ENTRYPOINT` | Main executable | `CMD` commonly supplies its default arguments |
+| `USER` | Selects runtime user | Prefer non-root for the application process |
+| `HEALTHCHECK` | Defines a health probe | Tests application health, not just container existence |
+| `VOLUME` | Declares a mount point | Does not itself define a named volume in Compose |
+
+Not every instruction creates a filesystem layer. Instructions that change the filesystem, such as `RUN`, `COPY` and `ADD`, create filesystem changes; metadata/configuration instructions can change image configuration without adding a filesystem layer.
+
+## 3. A basic Python API Dockerfile
+
+Assume the project contains:
+
+```text
+project/
+├── app/
+│   └── main.py
+├── requirements.txt
+├── Dockerfile
+└── .dockerignore
+```
+
+```dockerfile
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# Install dependencies separately so the layer can be reused.
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application code after dependencies.
+COPY app ./app
+
+EXPOSE 8000
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+```
+
+For a real application, pin and lock dependencies, run as a non-root user and configure secrets at runtime. Those practices are covered in Chapter 10.
+
+## 4. Build context and .dockerignore
+
+The **build context** is the set of files the builder can access. In:
+
+```bash
+docker build -t my-api:1.0 .
+```
+
+the final `.` means the current directory is the context.
+
+A `.dockerignore` file excludes files from that context:
+
+```text
+.git
+.venv
+venv
+__pycache__
+.pytest_cache
+.mypy_cache
+.env
+.env.*
+!.env.example
+*.pyc
+dist
+build
+```
+
+Why it matters:
+
+- Smaller context and faster builds.
+- Avoid copying local virtual environments and caches.
+- Reduce the chance of accidentally including local secrets.
+- A file excluded from the build context cannot be copied by `COPY`.
+
+## 5. Layer caching: put stable inputs first
+
+Docker can reuse cached build steps when their inputs and instructions have not changed.
+
+Poor order:
+
+```dockerfile
+COPY . .
+RUN pip install --no-cache-dir -r requirements.txt
+```
+
+A change to application code invalidates the broad `COPY` and may force dependency installation to run again.
+
+Better order:
+
+```dockerfile
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+```
+
+Now an ordinary application-code change can reuse the dependency-installation layer as long as `requirements.txt` is unchanged.
+
+Cache invalidation is more nuanced than line numbers alone: the builder considers the instruction and relevant input contents. Treat cache as a performance optimization, not a correctness guarantee.
+
+## 6. Multi-stage builds
+
+Multi-stage builds use multiple `FROM` instructions. Build/test tools can be kept in an earlier stage, while only the required output is copied into the final runtime stage.
+
+```dockerfile
+FROM python:3.12-slim AS builder
+WORKDIR /build
+COPY requirements.txt .
+RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
+
+FROM python:3.12-slim AS runtime
+WORKDIR /app
+COPY --from=builder /wheels /wheels
+RUN pip install --no-cache-dir /wheels/*
+COPY app ./app
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+```
+
+This example separates wheel-building from runtime, though a production image may need additional OS libraries depending on the Python packages used.
+
+Build only a named stage:
+
+```bash
+docker build --target builder -t my-api:builder .
+```
+
+## 7. CMD vs ENTRYPOINT
+
+| CMD | ENTRYPOINT |
+|---|---|
+| Supplies a default command or arguments | Defines the main executable |
+| Easily replaced by `docker run IMAGE command` | Remains the executable unless explicitly overridden |
+| Can provide default arguments to ENTRYPOINT | Often paired with CMD for default arguments |
+
+Prefer exec form for the main process:
+
+```dockerfile
+CMD ["python", "app.py"]
+```
+
+Exec form starts the application directly as the container process and handles OS signals more predictably than a shell wrapper.
+
+## 8. Build and inspect
+
+```bash
+docker build -t my-api:1.0 .
+docker build --no-cache -t my-api:debug .
+docker build --progress=plain -t my-api:debug .
+docker image inspect my-api:1.0
+docker history my-api:1.0
+```
+
+Use `--no-cache` for a deliberate clean rebuild, not as the default for every build.
+
+## 9. Secrets: do not bake them into images
+
+Avoid putting passwords, API keys or private tokens in:
+
+- `COPY .env ...`
+- Dockerfile `ENV SECRET=...`
+- Dockerfile `ARG SECRET=...`
+- hard-coded application source.
+
+Use runtime configuration/secrets for the running app. For credentials needed only during image build, use BuildKit secret mounts.
+
+References: [Build secrets](https://docs.docker.com/build/building/secrets/).
+
+## Quick self-check
+
+1. What is the build context?
+2. What does `EXPOSE` do, and what does it not do?
+3. Why copy requirements before application code?
+4. What is the difference between `ARG` and `ENV`?
+5. Why use multi-stage builds?
+6. Why is `COPY .env` a dangerous pattern?
+
+## References
+
+- [Dockerfile overview](https://docs.docker.com/build/concepts/dockerfile/)
+- [Dockerfile reference](https://docs.docker.com/reference/dockerfile/)
+- [Build context and .dockerignore](https://docs.docker.com/build/concepts/context/)
+- [Build cache](https://docs.docker.com/build/cache/)
+- [Multi-stage builds](https://docs.docker.com/build/building/multi-stage/)
+- [Build secrets](https://docs.docker.com/build/building/secrets/)
+- Codebasics — Docker Cheat Sheet, page 2
+- ByteMonk — Docker in 2026: layer ordering, non-root users and image hardening
+
+[← Back to Docker Repository](../README.md)

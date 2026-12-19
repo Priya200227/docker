@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<defs><style>.title{font:700 36px Inter,Arial;fill:#f8fafc}.sub{font:500 18px Inter,Arial;fill:#a9b7ca}.h{font:700 22px Inter,Arial;fill:#f8fafc}.t{font:500 17px Inter,Arial;fill:#dbeafe}.s{font:500 15px Inter,Arial;fill:#a9b7ca}.arrow{stroke:#94a3b8;stroke-width:3;fill:none;marker-end:url(#a)}</style><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#94a3b8"/></marker></defs>
+<rect width="1440" height="900" fill="#101722"/>
+<text x="720" y="62" text-anchor="middle" class="title">Docker Engine: Command to Container</text>
+<text x="720" y="98" text-anchor="middle" class="sub">The CLI asks the Engine to build images, create containers and manage Docker objects</text>
+<rect x="55" y="165" width="250" height="570" rx="22" fill="#172334" stroke="#64748b" stroke-width="2"/>
+<text x="180" y="210" text-anchor="middle" class="h">Developer / CLI</text>
+<g><rect x="90" y="250" width="180" height="65" rx="12" fill="#334155"/><text x="180" y="290" text-anchor="middle" class="t">docker build</text><rect x="90" y="340" width="180" height="65" rx="12" fill="#334155"/><text x="180" y="380" text-anchor="middle" class="t">docker run</text><rect x="90" y="430" width="180" height="65" rx="12" fill="#334155"/><text x="180" y="470" text-anchor="middle" class="t">docker ps / logs</text><rect x="90" y="520" width="180" height="65" rx="12" fill="#334155"/><text x="180" y="560" text-anchor="middle" class="t">docker pull / push</text><text x="180" y="650" text-anchor="middle" class="s">Commands sent through</text><text x="180" y="675" text-anchor="middle" class="s">the Engine API</text></g>
+<rect x="360" y="140" width="720" height="625" rx="22" fill="#14263b" stroke="#60a5fa" stroke-width="2"/>
+<text x="720" y="185" text-anchor="middle" class="h">Docker host / Engine</text>
+<rect x="420" y="220" width="600" height="85" rx="14" fill="#1d4ed8"/><text x="720" y="256" text-anchor="middle" class="h">Docker daemon (dockerd)</text><text x="720" y="282" text-anchor="middle" class="s">Receives API requests and manages Docker objects</text>
+<path d="M305 360 H420" class="arrow"/>
+<text x="360" y="342" text-anchor="middle" class="s">Docker API</text>
+<rect x="420" y="350" width="275" height="110" rx="14" fill="#334155"/><text x="557" y="390" text-anchor="middle" class="h">BuildKit</text><text x="557" y="420" text-anchor="middle" class="s">Builds layered images</text>
+<rect x="745" y="350" width="275" height="110" rx="14" fill="#334155"/><text x="882" y="390" text-anchor="middle" class="h">containerd + OCI runtime</text><text x="882" y="420" text-anchor="middle" class="s">Creates and starts containers</text>
+<path d="M720 305 V335 H557 V350" class="arrow"/><path d="M720 305 V335 H882 V350" class="arrow"/>
+<rect x="420" y="505" width="180" height="125" rx="14" fill="#0f766e"/><text x="510" y="548" text-anchor="middle" class="h">Images</text><text x="510" y="578" text-anchor="middle" class="s">Layered templates</text>
+<rect x="630" y="505" width="180" height="125" rx="14" fill="#7c3aed"/><text x="720" y="548" text-anchor="middle" class="h">Containers</text><text x="720" y="578" text-anchor="middle" class="s">Running processes</text>
+<rect x="840" y="505" width="180" height="125" rx="14" fill="#b45309"/><text x="930" y="548" text-anchor="middle" class="h">Networks + Volumes</text><text x="930" y="578" text-anchor="middle" class="s">Connectivity + data</text>
+<path d="M510 460 V495" class="arrow"/><path d="M882 460 V485 H720 V505" class="arrow"/><path d="M882 460 V485 H930 V505" class="arrow"/>
+<rect x="1150" y="250" width="240" height="330" rx="22" fill="#2a2137" stroke="#c084fc" stroke-width="2"/>
+<text x="1270" y="295" text-anchor="middle" class="h">Registry</text>
+<rect x="1190" y="335" width="160" height="70" rx="12" fill="#6d28d9"/><text x="1270" y="378" text-anchor="middle" class="t">Docker Hub / GHCR</text>
+<text x="1270" y="450" text-anchor="middle" class="s">Stores and distributes</text><text x="1270" y="475" text-anchor="middle" class="s">images, not running</text><text x="1270" y="500" text-anchor="middle" class="s">container processes</text>
+<path d="M1150 370 H1095" class="arrow"/><text x="1120" y="345" text-anchor="middle" class="s">pull / push</text>
+<rect x="1150" y="630" width="240" height="105" rx="14" fill="#263244"/><text x="1270" y="672" text-anchor="middle" class="t">Same Engine manages</text><text x="1270" y="700" text-anchor="middle" class="s">images, containers, networks, volumes</text>
+<text x="720" y="825" text-anchor="middle" class="t">Build: Dockerfile + context → image     |     Run: image → container + writable layer</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<defs><style>
+.title{font:700 36px Inter,Arial;fill:#f7fafc}.sub{font:500 18px Inter,Arial;fill:#a9b7ca}.h{font:700 23px Inter,Arial;fill:#f8fafc}.t{font:500 17px Inter,Arial;fill:#dce5ef}.small{font:500 15px Inter,Arial;fill:#a9b7ca}.muted{fill:#94a3b8}
+</style></defs>
+<rect width="1440" height="900" fill="#101722"/>
+<text x="720" y="62" text-anchor="middle" class="title">Containers vs Virtual Machines</text>
+<text x="720" y="98" text-anchor="middle" class="sub">Both isolate workloads, but they package and share the operating system differently</text>
+<rect x="55" y="140" width="640" height="650" rx="24" fill="#172334" stroke="#64748b" stroke-width="2"/>
+<rect x="745" y="140" width="640" height="650" rx="24" fill="#142a2c" stroke="#2dd4bf" stroke-width="2"/>
+<text x="375" y="190" text-anchor="middle" class="h">Virtual machines</text>
+<text x="1065" y="190" text-anchor="middle" class="h">Containers</text>
+<g>
+<rect x="100" y="230" width="170" height="175" rx="14" fill="#26364d" stroke="#8b9bb1"/>
+<rect x="285" y="230" width="170" height="175" rx="14" fill="#26364d" stroke="#8b9bb1"/>
+<rect x="470" y="230" width="170" height="175" rx="14" fill="#26364d" stroke="#8b9bb1"/>
+<g fill="#314a68"><rect x="114" y="248" width="142" height="43" rx="8"/><rect x="299" y="248" width="142" height="43" rx="8"/><rect x="484" y="248" width="142" height="43" rx="8"/></g>
+<g fill="#7dd3fc"><rect x="114" y="300" width="142" height="35" rx="8"/><rect x="299" y="300" width="142" height="35" rx="8"/><rect x="484" y="300" width="142" height="35" rx="8"/></g>
+<g fill="#475569"><rect x="114" y="344" width="142" height="45" rx="8"/><rect x="299" y="344" width="142" height="45" rx="8"/><rect x="484" y="344" width="142" height="45" rx="8"/></g>
+<g class="small" text-anchor="middle"><text x="185" y="275" fill="#eff6ff">App + libraries</text><text x="370" y="275" fill="#eff6ff">App + libraries</text><text x="555" y="275" fill="#eff6ff">App + libraries</text><text x="185" y="323" fill="#082f49">Guest OS</text><text x="370" y="323" fill="#082f49">Guest OS</text><text x="555" y="323" fill="#082f49">Guest OS</text><text x="185" y="372">Guest kernel</text><text x="370" y="372">Guest kernel</text><text x="555" y="372">Guest kernel</text></g>
+<rect x="100" y="425" width="540" height="65" rx="12" fill="#b45309"/><text x="370" y="465" text-anchor="middle" class="h">Hypervisor</text>
+<rect x="100" y="505" width="540" height="75" rx="12" fill="#1e9b83"/><text x="370" y="550" text-anchor="middle" class="h">Host operating system</text>
+<rect x="100" y="595" width="540" height="80" rx="12" fill="#334155"/><text x="370" y="642" text-anchor="middle" class="h">Physical / cloud infrastructure</text>
+<text x="370" y="730" text-anchor="middle" class="small">Each VM includes its own guest OS and kernel.</text>
+</g>
+<g>
+<rect x="795" y="230" width="170" height="175" rx="14" fill="#1e3b45" stroke="#2dd4bf"/>
+<rect x="980" y="230" width="170" height="175" rx="14" fill="#1e3b45" stroke="#2dd4bf"/>
+<rect x="1165" y="230" width="170" height="175" rx="14" fill="#1e3b45" stroke="#2dd4bf"/>
+<g fill="#0f766e"><rect x="809" y="248" width="142" height="58" rx="8"/><rect x="994" y="248" width="142" height="58" rx="8"/><rect x="1179" y="248" width="142" height="58" rx="8"/></g>
+<g fill="#164e63"><rect x="809" y="315" width="142" height="73" rx="8"/><rect x="994" y="315" width="142" height="73" rx="8"/><rect x="1179" y="315" width="142" height="73" rx="8"/></g>
+<g class="small" text-anchor="middle"><text x="880" y="283" fill="#ecfeff">App A</text><text x="1065" y="283" fill="#ecfeff">App B</text><text x="1250" y="283" fill="#ecfeff">App C</text><text x="880" y="357" fill="#ccfbf1">Libraries</text><text x="1065" y="357" fill="#ccfbf1">Libraries</text><text x="1250" y="357" fill="#ccfbf1">Libraries</text></g>
+<rect x="795" y="425" width="540" height="65" rx="12" fill="#0f766e"/><text x="1065" y="465" text-anchor="middle" class="h">Container runtime / Docker Engine</text>
+<rect x="795" y="505" width="540" height="75" rx="12" fill="#1e9b83"/><text x="1065" y="550" text-anchor="middle" class="h">One shared host kernel</text>
+<rect x="795" y="595" width="540" height="80" rx="12" fill="#334155"/><text x="1065" y="642" text-anchor="middle" class="h">Physical / cloud infrastructure</text>
+<text x="1065" y="730" text-anchor="middle" class="small">Containers share the host kernel; each has isolated process views.</text>
+</g>
+<rect x="230" y="820" width="980" height="48" rx="12" fill="#263244"/><text x="720" y="851" text-anchor="middle" class="t">Key idea: VM = separate guest OS. Container = isolated process + required user-space files.</text>
+</svg>
