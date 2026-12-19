@@ -118,4 +118,4 @@ If the CLI cannot connect to the daemon, check that Docker Desktop/Engine is run
 
 ---
 
-**← Previous:** [Docker Fundamentals](../01-docker-fundamentals/README.md) | **Next →:** [Images, Containers and Registries](../03-images-containers-and-registries/README.md)
+**← Previous** [Docker Fundamentals](../01-docker-fundamentals/README.md) | **Next →** [Images, Containers and Registries](../03-images-containers-and-registries/README.md)
