@@ -1,4 +1,4 @@
-# 02. Docker Engine and Architecture
+# Docker Engine and Architecture
 
 > [!NOTE]
 >
