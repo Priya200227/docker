@@ -1,5 +1,13 @@
 # 07. Docker Networking
 
+> [!NOTE]
+>
+> **Section:** Docker — Networking
+>
+> **Purpose:** Understand bridge networks, container DNS, host-to-container port publishing, outbound NAT and communication between application services.
+
+[← Back to Docker Repository](../README.md)
+
 ## 1. Why containers need networks
 
 A container can run an application process in isolation, but applications often need to communicate:
@@ -134,4 +142,7 @@ The exact implementation can differ across Docker Desktop, Linux and networking 
 - KodeKloud — [How Docker Networking Actually Works](https://youtu.be/W7X6u2BGVRY)
 - Ansh Lamba — Docker Tutorial, networking and microservices project
 
-[← Back to Docker Repository](../README.md)
+---
+
+**← Previous:** [Volumes and Storage](../06-volumes-and-storage/README.md)  
+**Next →:** [Docker Compose](../08-docker-compose/README.md)
