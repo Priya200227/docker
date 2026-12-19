@@ -1,5 +1,13 @@
 # 10. Docker Security and Best Practices
 
+> [!NOTE]
+>
+> **Section:** Docker — Security and Best Practices
+>
+> **Purpose:** Apply least privilege, non-root users, secret handling, trusted images, resource limits, healthchecks and controlled network exposure.
+
+[← Back to Docker Repository](../README.md)
+
 Docker packages and isolates processes, but a container is not automatically a secure sandbox. Security depends on the image, user, privileges, mounts, secrets, network exposure and host configuration.
 
 <figure>
@@ -147,4 +155,7 @@ Use network boundaries and authentication, not obscurity, as security controls.
 - [Resource constraints](https://docs.docker.com/engine/containers/resource_constraints/)
 - ByteMonk — Docker in 2026: non-root containers, healthchecks and hardened images
 
-[← Back to Docker Repository](../README.md)
+---
+
+**← Previous:** [Dockerizing Python and FastAPI with PostgreSQL](../09-dockerizing-python-fastapi/README.md)  
+**Next →:** [Docker Troubleshooting and Command Cheatsheet](../11-troubleshooting-and-cheatsheet/README.md)
