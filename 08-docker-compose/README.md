@@ -1,5 +1,13 @@
 # 08. Docker Compose
 
+> [!NOTE]
+>
+> **Section:** Docker — Docker Compose
+>
+> **Purpose:** Define and run multi-container applications using Compose services, networks, volumes, environment variables, healthchecks and dependency conditions.
+
+[← Back to Docker Repository](../README.md)
+
 ## 1. What is Docker Compose?
 
 Docker Compose is a tool for defining and running a multi-container application from a YAML file, commonly named `compose.yaml`.
@@ -174,4 +182,7 @@ Avoid adding file complexity before you understand the single-file service/netwo
 - Codebasics — Docker Tutorial, Compose chapter and cheatsheet page 3
 - Ansh Lamba — Docker Tutorial, Compose project
 
-[← Back to Docker Repository](../README.md)
+---
+
+**← Previous:** [Docker Networking](../07-docker-networking/README.md)  
+**Next →:** [Dockerizing Python and FastAPI with PostgreSQL](../09-dockerizing-python-fastapi/README.md)
