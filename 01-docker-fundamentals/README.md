@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** Docker — Fundamentals
+> **Section:** Docker - Fundamentals
 >
 > **Purpose:** Understand what Docker solves, what a container is, how containers differ from virtual machines, and how Linux namespaces and cgroups provide isolation.
 
