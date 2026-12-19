@@ -1,6 +1,13 @@
 # Docker Fundamentals
 
+> [!NOTE]
+>
+> **Section:** Docker — Fundamentals
+>
+> **Purpose:** Understand what Docker solves, what a container is, how containers differ from virtual machines, and how Linux namespaces and cgroups provide isolation.
+
 [← Back to Docker Repository](../README.md)
+
 
 ## 1. What is Docker?
 
@@ -111,4 +118,7 @@ A registry lets you share/pull images. Volumes preserve data outside a container
 
 ---
 
-**Next →** [Docker Engine and Architecture](../02-docker-engine-and-architecture/README.md)
+---
+
+**← Previous:** Start of Docker learning path  
+**Next →:** [Docker Engine and Architecture](../02-docker-engine-and-architecture/README.md)
