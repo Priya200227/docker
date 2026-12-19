@@ -1,5 +1,13 @@
 # 02. Docker Engine and Architecture
 
+> [!NOTE]
+>
+> **Section:** Docker — Engine and Architecture
+>
+> **Purpose:** Understand the Docker CLI, Engine API, daemon, container runtime, BuildKit and registry, and trace what happens when Docker commands execute.
+
+[← Back to Docker Repository](../README.md)
+
 ## 1. The main components
 
 Docker is not just the `docker` command in your terminal. The command-line client communicates with the Docker Engine through the Docker API.
@@ -108,4 +116,7 @@ If the CLI cannot connect to the daemon, check that Docker Desktop/Engine is run
 - CampusX — Introduction to Docker PDF, page 2 (CLI, REST API and daemon diagram)
 - Codebasics — Docker Tutorial for Beginners
 
-[← Back to Docker Repository](../README.md)
+---
+
+**← Previous:** [Docker Fundamentals](../01-docker-fundamentals/README.md)  
+**Next →:** [Images, Containers and Registries](../03-images-containers-and-registries/README.md)
