@@ -26,7 +26,6 @@ The simplified mental model is **CLI → Engine API → Docker daemon → contai
 
 <figure>
   <img src="../assets/diagrams/02-docker-engine-architecture.svg" alt="Docker client, daemon, image store, container runtime and registry architecture" width="100%">
-  <figcaption>Docker command and image/container lifecycle.</figcaption>
 </figure>
 
 ## 2. What happens when you run a Docker command?
