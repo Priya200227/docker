@@ -19,7 +19,8 @@ Docker lets you define the environment once, build an image and run containers f
 
 A container is an **isolated process with the files, configuration and dependencies it needs to run**.
 
-Important: a container is not normally a complete virtual machine. Linux containers share the host's Linux kernel while getting isolated views of processes, networking, mounts and other resources. The container image supplies a user-space filesystem, not a separate Linux kernel.
+> [!IMPORTANT]
+> A container is not normally a complete virtual machine. Linux containers share the host's Linux kernel while getting isolated views of processes, networking, mounts and other resources. The container image supplies a user-space filesystem, not a separate Linux kernel.
 
 ### Container vs virtual machine
 
