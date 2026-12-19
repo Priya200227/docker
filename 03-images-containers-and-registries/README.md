@@ -1,5 +1,13 @@
 # 03. Images, Containers and Registries
 
+> [!NOTE]
+>
+> **Section:** Docker — Images, Containers and Registries
+>
+> **Purpose:** Understand image layers, container writable layers, image tags, registries and the image/container lifecycle.
+
+[← Back to Docker Repository](../README.md)
+
 ## 1. Docker image
 
 A Docker image is a packaged, layered filesystem plus metadata used to create containers. It commonly includes:
@@ -126,4 +134,7 @@ docker rmi <image>
 - Apna College — Docker Cheat Sheet, page 1
 - Tech With Diego — Docker in 4 Minutes
 
-[← Back to Docker Repository](../README.md)
+---
+
+**← Previous:** [Docker Engine and Architecture](../02-docker-engine-and-architecture/README.md)  
+**Next →:** [Dockerfile and Image Building](../04-dockerfile-and-image-building/README.md)
