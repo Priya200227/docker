@@ -1,7 +1,5 @@
 # Docker Fundamentals
 
-[← Back to Docker Repository](../README.md)
-
 ## 1. What is Docker?
 
 Docker is a platform and toolset for building, distributing and running applications in containers.
@@ -107,4 +105,6 @@ A registry lets you share/pull images. Volumes preserve data outside a container
 - [Resource constraints](https://docs.docker.com/engine/containers/resource_constraints/)
 - Harshita Verma - [What Is Docker, Really?](https://youtu.be/wfyTgcmXSgc)
 - Tech With Diego - [What Is Docker in 4 Minutes](https://youtu.be/1fL54Q-wa54)
-- CampusX - Introduction to Docker PDF (uploaded study reference)
+- CampusX - [Introduction to Docker PDF](./Introduction to Docker.pdf)
+
+[← Back to Docker Repository](../README.md)
