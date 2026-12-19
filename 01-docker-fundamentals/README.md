@@ -58,7 +58,7 @@ Think of it this way:
 
 Do not assume every container automatically receives a dedicated CPU share or memory limit. By default, containers can use resources subject to host/kernel availability unless limits are configured.
 
-References: [Docker resource constraints](https://docs.docker.com/engine/containers/resource_constraints/).
+References: [Docker resource constraints](https://docs.docker.com/engine/containers/resource_constraints/)
 
 ## 4. Why use Docker?
 
@@ -66,7 +66,7 @@ References: [Docker resource constraints](https://docs.docker.com/engine/contain
 - **Isolation:** separate application processes and their filesystems/configuration.
 - **Portability:** distribute an image through a registry.
 - **Repeatability:** reconstruct an environment from a Dockerfile and Compose configuration.
-- **Service separation:** run an API, database and cache as separate services.
+- **Service separation:** run an API, database, and cache as separate services.
 - **Resource efficiency:** containers share a host kernel instead of each running a full guest OS.
 
 Docker does not automatically make an application secure, scalable or production-ready. Those depend on configuration, application design, resource limits, monitoring and deployment architecture.
