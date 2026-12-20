@@ -137,11 +137,10 @@ Inspect what you are deleting before confirming. Never run broad prune commands 
 ## References
 
 - [Docker CLI reference](https://docs.docker.com/reference/cli/docker/)
-- Codebasics - Docker Cheat Sheet, page 1
-- Apna College - Docker Commands Cheat Sheet, pages 1-4
-- Cloud X Berry - Docker troubleshooting video
+- Codebasics - [Docker Cheat Sheet, page 1](../assets/docker-cheatsheet-codebasics.pdf)
+- Apna College - [Docker Commands Cheat Sheet, pages 1-4](../assets/Docker-CheatSheet-ApnaCollege.pdf)
+- Cloud X Berry - [Docker troubleshooting video](https://youtu.be/Xo6EKx78swI?si=2TpnLPFn6h4ViyNh)
 
 ---
 
-**← Previous:** [Dockerfile and Image Building](../04-dockerfile-and-image-building/README.md)  
-**Next →:** [Volumes and Storage](../06-volumes-and-storage/README.md)
+**← Previous** [Dockerfile and Image Building](../04-dockerfile-and-image-building/README.md) | **Next →** [Volumes and Storage](../06-volumes-and-storage/README.md)
