@@ -132,9 +132,9 @@ Compose creates and manages the named volume. Recreating the database container 
 - [Docker storage overview](https://docs.docker.com/engine/storage/)
 - [Volumes](https://docs.docker.com/engine/storage/volumes/)
 - [Bind mounts](https://docs.docker.com/engine/storage/bind-mounts/)
-- Codebasics - Docker Cheat Sheet, page 3
-- Apna College - Docker Commands Cheat Sheet, pages 3-4
-- Ansh Lamba - Docker Tutorial, Volume project
+- Codebasics - [Docker Cheat Sheet, page 3](../assets/docker-cheatsheet-codebasics.pdf)
+- Apna College - [Docker Commands Cheat Sheet, pages 3-4](../assets/Docker-CheatSheet-ApnaCollege.pdf)
+- Ansh Lamba - [Docker Tutorial, Volume project](https://youtu.be/nAHx_uSBfTg?si=cr-zGohirMLziRsT)
 
 ---
 
