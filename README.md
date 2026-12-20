@@ -52,17 +52,17 @@ This repository focuses on Docker Engine, Docker Desktop, Docker CLI and Docker 
 
 ### Videos used as learning references
 
-- [Harshita Verma — What Is Docker, Really?](https://youtu.be/wfyTgcmXSgc)
-- [Vishakha Sadhwani — Docker Crash Course for Beginners](https://youtu.be/N0EUVY6EPcA)
-- [Codebasics — Docker Tutorial for Beginners](https://youtu.be/_YEUMen_khg)
-- [Tech With Diego — What Is Docker in 4 Minutes](https://youtu.be/1fL54Q-wa54)
-- [Ansh Lamba — Docker Tutorial (Data Domain Edition)](https://youtu.be/nAHx_uSBfTg) · [Companion GitHub repository](https://github.com/anshlambagit/Docker_Tutorial)
-- [CampusX — Docker for Machine Learning](https://youtu.be/GToyQTGDOS4)
-- [KodeKloud — How Docker Networking Actually Works](https://youtu.be/W7X6u2BGVRY)
-- [ByteMonk — Docker Tutorial 2026](https://youtu.be/aaIw2cXRjEc)
-- [ByteMonk — Docker in 2026: What Changed?](https://youtu.be/T1nFYnonON8)
-- [Cloud X Berry — Docker Troubleshooting](https://youtu.be/Xo6EKx78swI)
-- [Apna College — Docker Cheat Sheet](https://youtu.be/exmSJpJvIPs)
+- [Harshita Verma - What Is Docker, Really?](https://youtu.be/wfyTgcmXSgc)
+- [Vishakha Sadhwani - Docker Crash Course for Beginners](https://youtu.be/N0EUVY6EPcA)
+- [Codebasics - Docker Tutorial for Beginners](https://youtu.be/_YEUMen_khg)
+- [Tech With Diego - What Is Docker in 4 Minutes](https://youtu.be/1fL54Q-wa54)
+- [Ansh Lamba - Docker Tutorial (Data Domain Edition)](https://youtu.be/nAHx_uSBfTg) · [Companion GitHub repository](https://github.com/anshlambagit/Docker_Tutorial)
+- [CampusX - Docker for Machine Learning](https://youtu.be/GToyQTGDOS4)
+- [KodeKloud - How Docker Networking Actually Works](https://youtu.be/W7X6u2BGVRY)
+- [ByteMonk - Docker Tutorial 2026](https://youtu.be/aaIw2cXRjEc)
+- [ByteMonk - Docker in 2026: What Changed?](https://youtu.be/T1nFYnonON8)
+- [Cloud X Berry - Docker Troubleshooting](https://youtu.be/Xo6EKx78swI)
+- [Apna College - Docker Cheat Sheet](https://youtu.be/exmSJpJvIPs)
 
 ### Official documentation
 
