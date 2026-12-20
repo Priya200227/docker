@@ -183,4 +183,4 @@ Avoid adding file complexity before you understand the single-file service/netwo
 
 ---
 
-**← Previous:** [Docker Networking](../07-docker-networking/README.md) | **Next →:** [Dockerizing Python and FastAPI with PostgreSQL](../09-dockerizing-python-fastapi/README.md)
+**← Previous** [Docker Networking](../07-docker-networking/README.md) | **Next →** [Dockerizing Python and FastAPI with PostgreSQL](../09-dockerizing-python-fastapi/README.md)
