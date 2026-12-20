@@ -1,4 +1,4 @@
-# 11. Docker Troubleshooting and Command Cheatsheet
+# Docker Troubleshooting and Command Cheatsheet
 
 > [!NOTE]
 >
@@ -24,7 +24,6 @@ Start by identifying the stage that failed. Do not randomly rebuild or delete re
 
 <figure>
   <img src="../assets/diagrams/10-docker-troubleshooting-flow.svg" alt="Docker troubleshooting decision flow from build to runtime, network and storage" width="100%">
-  <figcaption>Find the failing stage, then inspect only the relevant Docker objects.</figcaption>
 </figure>
 
 ## 2. The five commands to reach for first
@@ -139,11 +138,10 @@ Understand what each command removes before confirming. In particular, volume cl
 - [Docker CLI reference](https://docs.docker.com/reference/cli/docker/)
 - [Docker build troubleshooting](https://docs.docker.com/build/)
 - Cloud X Berry — [Docker Troubleshooting](https://youtu.be/Xo6EKx78swI)
-- ByteMonk — Docker in 2026: Dockerfile mistakes and build/runtime security
-- Codebasics — Docker Cheat Sheet, pages 1–3
-- Apna College — Docker Commands Cheat Sheet, pages 1–4
+- ByteMonk — [Docker in 2026: Dockerfile mistakes and build/runtime security](https://youtu.be/aaIw2cXRjEc?si=iVFgiyIZLtM7TfzS)
+- Codebasics — [Docker Cheat Sheet, pages 1–3](../assets/docker-cheatsheet-codebasics.pdf)
+- Apna College — [Docker Commands Cheat Sheet, pages 1–4](../assets/Docker-CheatSheet-ApnaCollege.pdf)
 
 ---
 
-**← Previous:** [Docker Security and Best Practices](../10-security-and-best-practices/README.md)  
-**Next →:** End of the current Docker learning path
+**← Previous** [Docker Security and Best Practices](../10-security-and-best-practices/README.md) | **Next →** End of the current Docker learning path
