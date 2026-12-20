@@ -73,6 +73,19 @@ docker rm -f web             # Force-remove a running/stopped container
 
 A container that exits is not automatically deleted unless it was started with `--rm`.
 
+<figure>
+  <img src="./container-lifecycle.svg" alt="Docker container lifecycle showing image to created, running, paused, stopped and removed states" width="100%">
+  <figcaption>Stopping a container does not delete it. Removing a container deletes its writable layer; named volumes are managed separately.</figcaption>
+</figure>
+
+### Lifecycle states to remember
+
+- `docker create`: creates the container but does not start its main process.
+- `docker start`: starts a created or stopped container.
+- `docker pause` / `docker unpause`: freeze and resume the container's processes.
+- `docker stop`: asks the main process to stop (with a grace period, then a kill if needed).
+- `docker rm`: removes a stopped container. `docker rm -f` can force-remove a running container.
+
 ## 5. Debug and inspect
 
 ```bash

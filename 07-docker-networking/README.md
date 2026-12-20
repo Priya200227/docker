@@ -35,6 +35,17 @@ Docker networking provides virtual networks and rules for connecting containers 
 
 For most local Compose applications, the default user-defined bridge network is enough. Learn bridge networking first; do not start with overlay networking.
 
+<figure>
+  <img src="./docker-network-drivers.svg" alt="Comparison of Docker bridge, host, none and overlay network drivers" width="100%">
+  <figcaption>Bridge is the usual starting point for single-host applications. Host shares the host network namespace, none disables normal networking, and overlay connects workloads across hosts.</figcaption>
+</figure>
+
+**Driver selection:**
+- **Bridge:** best default for containers communicating on one Docker host.
+- **Host:** shares the host network namespace on supported Linux setups; normal port publishing is not used.
+- **None:** disables normal container networking (loopback remains).
+- **Overlay:** provides multi-host networking, commonly used with Swarm services.
+
 ## 3. User-defined bridge networking
 
 Create a network and run two containers on it:

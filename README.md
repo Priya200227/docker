@@ -26,6 +26,16 @@ A structured Docker learning repository built while studying container fundament
 - [Linux bridge networking under the hood](./assets/diagrams/11-linux-bridge-networking-under-the-hood.svg)
 - [Dockerfile CMD vs ENTRYPOINT](./assets/diagrams/12-cmd-vs-entrypoint.svg)
 
+### Chapter-specific diagrams
+
+- [Linux namespaces vs cgroups](./01-docker-fundamentals/linux-namespaces-vs-cgroups.svg)
+- [Docker CLI → registry → container flow](./02-docker-engine-and-architecture/docker-cli-registry-container-flow.svg)
+- [Build cache invalidation](./04-dockerfile-and-image-building/docker-build-cache-invalidation.svg)
+- [Cache-friendly Dockerfile order](./04-dockerfile-and-image-building/cache-friendly-dockerfile-order.svg)
+- [Container lifecycle](./05-docker-cli-and-container-lifecycle_commands/container-lifecycle.svg)
+- [Docker network drivers](./07-docker-networking/docker-network-drivers.svg)
+- [Compose app + database + cache architecture](./08-docker-compose/docker-compose-app-db-cache-architecture.svg)
+
 ## Recommended study order
 
 1. Read Chapters 01-03 to build the mental model.

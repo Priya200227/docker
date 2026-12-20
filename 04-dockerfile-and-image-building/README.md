@@ -140,7 +140,24 @@ COPY . .
 
 Now an ordinary application-code change can reuse the dependency-installation layer as long as `requirements.txt` is unchanged.
 
-Cache invalidation is more nuanced than line numbers alone: the builder considers the instruction and relevant input contents. Treat cache as a performance optimization, not a correctness guarantee.
+Cache invalidation is more nuanced than line numbers alone: the builder considers the instruction and relevant input contents. If a step cannot reuse its cache, subsequent steps are evaluated again; preceding valid cache entries can still be reused.
+
+<figure>
+  <img src="./docker-build-cache-invalidation.svg" alt="Docker build cache diagram showing which layers can be reused when application code or requirements.txt changes" width="100%">
+  <figcaption>Changing application code can leave earlier dependency layers cached. Changing requirements.txt invalidates the dependency-installation step and later steps.</figcaption>
+</figure>
+
+<figure>
+  <img src="./cache-friendly-dockerfile-order.svg" alt="Side-by-side naive and cache-friendly Dockerfile order, showing dependency installation before application source copy" width="100%">
+  <figcaption>Copy dependency manifests and install packages before copying frequently changing application source.</figcaption>
+</figure>
+
+### Why this order matters
+
+- If only application source changes, Docker can usually reuse the base and dependency-installation cache.
+- If `requirements.txt` changes, the dependency-installation step must run again.
+- Keep the dependency manifest separate from frequently changed source files.
+- Use `.dockerignore` so irrelevant local files do not unnecessarily change the build context.
 
 ## 6. Multi-stage builds
 
@@ -195,13 +212,13 @@ CMD ["python", "app.py"]
 
 Exec form starts the application directly as the container process and handles OS signals more predictably than a shell wrapper.
 
-## 8. ADD vs ENTRYPOINT
+## 8. ADD vs COPY
 
-| ADD | ENTRYPOINT |
+| ADD | COPY |
 |---|---|
-| `ADD [https://example.com/config.tar.gz] /app/config/` | `ENTRYPOINT ["java", "-jar", "app.jar"]` |
-| Similar to copy command | One of the core executables |
-| Supports URLs & auto-extracts tar files | Command that the container will always run when it starts |
+| `ADD archive.tar.gz /app/` | `COPY app/ /app/` |
+| Supports automatic extraction of local tar archives and additional source features | Copies files/directories from the build context |
+| Use only when its extra behaviour is needed | Preferred for ordinary file and directory copying |
 
 
 ## 9. Build and inspect

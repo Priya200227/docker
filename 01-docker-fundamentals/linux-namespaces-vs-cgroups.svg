@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900"><defs><style>
+.title{font:700 36px Arial,sans-serif;fill:#f8fafc}.sub{font:18px Arial,sans-serif;fill:#a9b7ca}
+.h{font:700 21px Arial,sans-serif;fill:#f8fafc}.t{font:17px Arial,sans-serif;fill:#e2e8f0}
+.s{font:15px Arial,sans-serif;fill:#a9b7ca}.code{font:15px Consolas,monospace;fill:#dbeafe}
+.box{stroke-width:2}.arrow{fill:none;stroke:#cbd5e1;stroke-width:3;marker-end:url(#arr)}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="#cbd5e1"/></marker></defs><rect width="1400" height="900" fill="#101722"/>
+<text x="700" y="55" text-anchor="middle" class="title">Linux Container Isolation: Namespaces vs Cgroups</text><text x="700" y="88" text-anchor="middle" class="sub">Namespaces control what a process can see; cgroups account for and control resource usage</text>
+<rect x="55" y="135" width="630" height="620" rx="22" fill="#17283d" stroke="#60a5fa" class="box"/><text x="370" y="180" text-anchor="middle" class="h">NAMESPACES — WHAT CAN IT SEE?</text>
+<rect x="95" y="225" width="250" height="85" rx="12" fill="#1d4ed8"/><text x="220" y="260" text-anchor="middle" class="h">PID</text><text x="220" y="290" text-anchor="middle" class="s">Process IDs / tree</text>
+<rect x="390" y="225" width="250" height="85" rx="12" fill="#1d4ed8"/><text x="515" y="260" text-anchor="middle" class="h">NET</text><text x="515" y="290" text-anchor="middle" class="s">Interfaces / routes / ports</text>
+<rect x="95" y="335" width="250" height="85" rx="12" fill="#1d4ed8"/><text x="220" y="370" text-anchor="middle" class="h">MNT</text><text x="220" y="400" text-anchor="middle" class="s">Mount / filesystem view</text>
+<rect x="390" y="335" width="250" height="85" rx="12" fill="#1d4ed8"/><text x="515" y="370" text-anchor="middle" class="h">UTS</text><text x="515" y="400" text-anchor="middle" class="s">Hostname / domain name</text>
+<rect x="95" y="445" width="250" height="85" rx="12" fill="#1d4ed8"/><text x="220" y="480" text-anchor="middle" class="h">IPC</text><text x="220" y="510" text-anchor="middle" class="s">IPC objects / shared memory</text>
+<rect x="390" y="445" width="250" height="85" rx="12" fill="#1d4ed8"/><text x="515" y="480" text-anchor="middle" class="h">USER</text><text x="515" y="510" text-anchor="middle" class="s">User / group ID mapping</text>
+<rect x="95" y="575" width="545" height="125" rx="14" fill="#263244"/><text x="367" y="617" text-anchor="middle" class="t">Isolated views of kernel resources</text><text x="367" y="652" text-anchor="middle" class="s">Example: container PID 1 is not necessarily host PID 1.</text>
+<rect x="715" y="135" width="630" height="620" rx="22" fill="#1b3029" stroke="#34d399" class="box"/><text x="1030" y="180" text-anchor="middle" class="h">CGROUPS — HOW MUCH CAN IT USE?</text>
+<rect x="765" y="235" width="235" height="105" rx="14" fill="#0f766e"/><text x="882" y="275" text-anchor="middle" class="h">CPU</text><text x="882" y="310" text-anchor="middle" class="s">Quota / accounting</text>
+<rect x="1060" y="235" width="235" height="105" rx="14" fill="#0f766e"/><text x="1177" y="275" text-anchor="middle" class="h">Memory</text><text x="1177" y="310" text-anchor="middle" class="s">Limits / accounting</text>
+<rect x="765" y="375" width="235" height="105" rx="14" fill="#0f766e"/><text x="882" y="415" text-anchor="middle" class="h">Block I/O</text><text x="882" y="450" text-anchor="middle" class="s">Read/write control</text>
+<rect x="1060" y="375" width="235" height="105" rx="14" fill="#0f766e"/><text x="1177" y="415" text-anchor="middle" class="h">PIDs</text><text x="1177" y="450" text-anchor="middle" class="s">Process-count limit</text>
+<rect x="765" y="530" width="530" height="170" rx="14" fill="#263244"/><text x="1030" y="575" text-anchor="middle" class="t">Resource accounting and control</text><text x="1030" y="615" text-anchor="middle" class="s">Limits must be configured; containers do not automatically</text><text x="1030" y="645" text-anchor="middle" class="s">receive fixed CPU or memory quotas.</text>
+<rect x="170" y="800" width="1060" height="60" rx="14" fill="#263244"/><text x="700" y="838" text-anchor="middle" class="t">Containers share one Linux kernel. Namespaces isolate views; cgroups control resource usage.</text>
+</svg>

@@ -65,7 +65,14 @@ Think of it this way:
 - Namespaces provide isolation of views.
 - Cgroups account for and can constrain resource usage.
 
-Do not assume every container automatically receives a dedicated CPU share or memory limit. By default, containers can use resources subject to host/kernel availability unless limits are configured.
+<figure>
+  <img src="./linux-namespaces-vs-cgroups.svg" alt="Linux namespaces compared with cgroups: namespaces isolate process views while cgroups account for and control CPU, memory, I/O and process counts" width="100%">
+  <figcaption>Namespaces answer “what can this process see?” Cgroups answer “how much resource can this group use?”</figcaption>
+</figure>
+
+**Remember the distinction:** namespaces isolate views of kernel resources (such as process IDs, network interfaces and mount points). Cgroups organise processes and account for or constrain resource usage.
+
+Do not assume every container automatically receives a dedicated CPU share or memory limit. Resource limits must be configured.
 
 References: [Docker resource constraints](https://docs.docker.com/engine/containers/resource_constraints/)
 

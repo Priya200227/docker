@@ -77,6 +77,17 @@ Key observations:
 - No host port is published for Redis because the browser does not need direct access to it.
 - The healthcheck tests that Redis responds to a ping.
 
+<figure>
+  <img src="./docker-compose-app-db-cache-architecture.svg" alt="Docker Compose architecture with application, MySQL database and Redis cache services on a shared network, with a named database volume" width="100%">
+  <figcaption>Compose defines the services together. The application reaches the database and cache by service name; the database stores files in a named volume.</figcaption>
+</figure>
+
+**Read the architecture:**
+- The host publishes only the application port for browser/client access.
+- The application container connects to the database at `db:3306` and Redis at `redis:6379`.
+- The named volume is mounted into the database service, not into the application.
+- The application should declare `depends_on` for the services it actually needs. Use healthchecks when it must wait for readiness.
+
 ## 4. depends_on does not always mean ready
 
 A simple dependency:

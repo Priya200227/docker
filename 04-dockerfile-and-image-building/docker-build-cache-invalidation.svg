@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="870" viewBox="0 0 1400 870"><defs><style>
+.title{font:700 36px Arial,sans-serif;fill:#f8fafc}.sub{font:18px Arial,sans-serif;fill:#a9b7ca}
+.h{font:700 21px Arial,sans-serif;fill:#f8fafc}.t{font:17px Arial,sans-serif;fill:#e2e8f0}
+.s{font:15px Arial,sans-serif;fill:#a9b7ca}.code{font:15px Consolas,monospace;fill:#dbeafe}
+.box{stroke-width:2}.arrow{fill:none;stroke:#cbd5e1;stroke-width:3;marker-end:url(#arr)}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="#cbd5e1"/></marker></defs><rect width="1400" height="870" fill="#101722"/>
+<text x="700" y="55" text-anchor="middle" class="title">Docker Build Cache: What Gets Reused?</text><text x="700" y="88" text-anchor="middle" class="sub">Unchanged instructions and inputs can reuse cache; a changed step invalidates later steps</text>
+<rect x="60" y="135" width="1280" height="270" rx="20" fill="#17283d" stroke="#60a5fa" class="box"/><text x="100" y="180" class="h">Example Dockerfile layers (top → bottom)</text>
+<rect x="100" y="225" width="220" height="65" rx="10" fill="#0f766e"/><text x="210" y="265" text-anchor="middle" class="code">FROM python</text>
+<rect x="350" y="225" width="220" height="65" rx="10" fill="#0f766e"/><text x="460" y="265" text-anchor="middle" class="code">WORKDIR /app</text>
+<rect x="600" y="225" width="220" height="65" rx="10" fill="#0f766e"/><text x="710" y="265" text-anchor="middle" class="code">COPY requirements</text>
+<rect x="850" y="225" width="220" height="65" rx="10" fill="#0f766e"/><text x="960" y="265" text-anchor="middle" class="code">RUN pip install</text>
+<rect x="1100" y="225" width="200" height="65" rx="10" fill="#1d4ed8"/><text x="1200" y="265" text-anchor="middle" class="code">COPY app</text>
+<path d="M320 257 H340 M570 257 H590 M820 257 H840 M1070 257 H1090" class="arrow"/>
+<text x="460" y="330" text-anchor="middle" class="s">Reuse</text><text x="710" y="330" text-anchor="middle" class="s">Reuse if unchanged</text><text x="960" y="330" text-anchor="middle" class="s">Reuse if inputs unchanged</text><text x="1200" y="330" text-anchor="middle" class="s">Rebuild if app changes</text>
+<rect x="60" y="450" width="615" height="335" rx="20" fill="#18322b" stroke="#34d399" class="box"/><text x="367" y="495" text-anchor="middle" class="h">Only application code changes</text>
+<rect x="110" y="540" width="515" height="75" rx="12" fill="#0f766e"/><text x="367" y="585" text-anchor="middle" class="t">Base + dependency layers → cached</text>
+<rect x="110" y="645" width="515" height="75" rx="12" fill="#1d4ed8"/><text x="367" y="690" text-anchor="middle" class="t">Application COPY layer → rebuilt</text>
+<text x="367" y="755" text-anchor="middle" class="s">Subsequent steps are evaluated again.</text>
+<rect x="725" y="450" width="615" height="335" rx="20" fill="#38272a" stroke="#fb7185" class="box"/><text x="1032" y="495" text-anchor="middle" class="h">requirements.txt changes</text>
+<rect x="775" y="540" width="515" height="65" rx="12" fill="#0f766e"/><text x="1032" y="580" text-anchor="middle" class="t">Base + workdir → cached</text>
+<rect x="775" y="620" width="515" height="65" rx="12" fill="#b45309"/><text x="1032" y="660" text-anchor="middle" class="t">COPY requirements → invalidated</text>
+<rect x="775" y="700" width="515" height="65" rx="12" fill="#9f1239"/><text x="1032" y="740" text-anchor="middle" class="t">pip install + later steps → rebuilt</text>
+<text x="700" y="830" text-anchor="middle" class="s">Cache behaviour depends on the instruction and relevant input content; it is a performance optimization, not a correctness guarantee.</text>
+</svg>
