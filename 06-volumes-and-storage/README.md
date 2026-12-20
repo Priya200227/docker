@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** Docker — Volumes and Storage
+> **Section:** Docker - Volumes and Storage
 >
 > **Purpose:** Understand the container writable layer, named volumes, bind mounts and tmpfs, and choose the right storage for persistent or temporary data.
 
@@ -132,9 +132,9 @@ Compose creates and manages the named volume. Recreating the database container 
 - [Docker storage overview](https://docs.docker.com/engine/storage/)
 - [Volumes](https://docs.docker.com/engine/storage/volumes/)
 - [Bind mounts](https://docs.docker.com/engine/storage/bind-mounts/)
-- Codebasics — Docker Cheat Sheet, page 3
-- Apna College — Docker Commands Cheat Sheet, pages 3-4
-- Ansh Lamba — Docker Tutorial, Volume project
+- Codebasics - Docker Cheat Sheet, page 3
+- Apna College - Docker Commands Cheat Sheet, pages 3-4
+- Ansh Lamba - Docker Tutorial, Volume project
 
 ---
 
