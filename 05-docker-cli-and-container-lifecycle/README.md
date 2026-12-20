@@ -1,4 +1,4 @@
-# 05. Docker CLI and Container Lifecycle
+# Docker CLI and Container Lifecycle
 
 > [!NOTE]
 >
