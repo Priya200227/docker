@@ -132,7 +132,7 @@ docker rmi <image>
 - [Docker image reference](https://docs.docker.com/reference/cli/docker/image/)
 - Codebasics - [Introduction to Docker](../assets/Introduction-to-Docker.pdf)
 - Apna College - [Docker Cheat Sheet, page 1](../assets/Docker-CheatSheet-ApnaCollege.pdf)
-- Tech With Diego - Docker in 4 Minutes
+- Tech With Diego - [Docker in 4 Minutes](https://youtu.be/1fL54Q-wa54?si=bn0T0dBEuGuz5b10)
 
 ---
 
