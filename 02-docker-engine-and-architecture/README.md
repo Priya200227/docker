@@ -113,7 +113,7 @@ If the CLI cannot connect to the daemon, check that Docker Desktop/Engine is run
 - [Docker Engine](https://docs.docker.com/engine/)
 - [Docker Desktop for Windows / WSL 2](https://docs.docker.com/desktop/features/wsl/)
 - CampusX - [Introduction to Docker PDF, page 2](../assets/Introduction-to-Docker.pdf) (CLI, REST API and daemon diagram)
-- Codebasics - Docker Tutorial for Beginners
+- ApnaCollege - [Docker Tutorial for beginners - Complete One Shot](https://youtu.be/exmSJpJvIPs?si=Zy5mDMpPcnw5kJLL)
 
 ---
 
