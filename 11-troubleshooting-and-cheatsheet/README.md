@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** Docker — Troubleshooting and Revision
+> **Section:** Docker - Troubleshooting and Revision
 >
 > **Purpose:** Diagnose Docker build, container startup, application, network and storage failures using logs, inspection tools and a concise command reference.
 
@@ -137,10 +137,10 @@ Understand what each command removes before confirming. In particular, volume cl
 
 - [Docker CLI reference](https://docs.docker.com/reference/cli/docker/)
 - [Docker build troubleshooting](https://docs.docker.com/build/)
-- Cloud X Berry — [Docker Troubleshooting](https://youtu.be/Xo6EKx78swI)
-- ByteMonk — [Docker in 2026: Dockerfile mistakes and build/runtime security](https://youtu.be/aaIw2cXRjEc?si=iVFgiyIZLtM7TfzS)
-- Codebasics — [Docker Cheat Sheet, pages 1-3](../assets/docker-cheatsheet-codebasics.pdf)
-- Apna College — [Docker Commands Cheat Sheet, pages 1-4](../assets/Docker-CheatSheet-ApnaCollege.pdf)
+- Cloud X Berry - [Docker Troubleshooting](https://youtu.be/Xo6EKx78swI)
+- ByteMonk - [Docker in 2026: Dockerfile mistakes and build/runtime security](https://youtu.be/aaIw2cXRjEc?si=iVFgiyIZLtM7TfzS)
+- Codebasics - [Docker Cheat Sheet, pages 1-3](../assets/docker-cheatsheet-codebasics.pdf)
+- Apna College - [Docker Commands Cheat Sheet, pages 1-4](../assets/Docker-CheatSheet-ApnaCollege.pdf)
 
 ---
 
