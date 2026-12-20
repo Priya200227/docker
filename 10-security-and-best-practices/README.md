@@ -24,7 +24,26 @@ Docker packages and isolates processes, but a container is not automatically a s
 
 A small image is not automatically a secure image. It still needs patching and scanning.
 
-## 2. Do not run the application as root
+## 2. Pin and lock application dependencies
+
+Your Docker image installs Python packages such as FastAPI, Uvicorn and SQLAlchemy. Avoid installing unconstrained versions that may resolve differently each time you rebuild.
+
+- **Pinning** means choosing an explicit version for a dependency instead of allowing any compatible/latest version.
+- **Locking** means recording the exact resolved versions of direct and transitive dependencies (and, where supported, package hashes) in a lockfile.
+- Commit the lockfile to Git and install from it during the image build. This makes rebuilds more repeatable across machines and over time.
+
+For example, a project using `uv` can keep a `uv.lock` file:
+
+```bash
+uv lock          # resolve and write the lockfile
+uv sync --locked # install only if the lockfile is already up to date
+```
+
+The Docker build should copy the project dependency files and lockfile before copying frequently changed application code. This also helps Docker reuse the dependency-installation cache.
+
+**Important:** a locked version is not automatically a safe version. Review and update dependencies when security fixes are released, then rebuild and test the image.
+
+## 3. Do not run the application as root
 
 Create a non-root user and switch to it:
 
@@ -38,7 +57,7 @@ USER app
 
 Ensure writable directories are owned by the application user. Do not use `USER` without checking that the application can still read its files and write only where necessary.
 
-## 3. Keep secrets out of images
+## 4. Keep secrets out of images
 
 Never bake secrets into:
 
@@ -54,7 +73,7 @@ For local development, a git-ignored `.env` file is convenient. For builds that 
 
 References: [Docker build secrets](https://docs.docker.com/build/building/secrets/).
 
-## 4. Apply least privilege
+## 5. Apply least privilege
 
 - Avoid `--privileged` unless there is a narrowly justified need.
 - Do not mount the Docker socket into an application container unless you understand the host-level control this can grant.
@@ -64,7 +83,7 @@ References: [Docker build secrets](https://docs.docker.com/build/building/secret
 - Consider a read-only container root filesystem when the application supports it.
 - Consider rootless Docker where appropriate.
 
-## 5. Limit resource use
+## 6. Limit resource use
 
 Containers are not automatically capped at a fixed amount of CPU or memory.
 
@@ -80,7 +99,7 @@ docker run -d \
 
 Set limits based on measurement and workload needs. Too-low limits can cause crashes or out-of-memory termination.
 
-## 6. Add meaningful healthchecks
+## 7. Add meaningful healthchecks
 
 A process can be running while the service is unable to serve useful requests.
 
@@ -92,7 +111,7 @@ Good healthchecks test an important capability, such as:
 
 Do not make an expensive healthcheck that overloads the service. Decide whether the check measures liveness or readiness and what your orchestrator does with the result.
 
-## 7. Keep the build context clean
+## 8. Keep the build context clean
 
 Use `.dockerignore` to exclude:
 
@@ -109,7 +128,7 @@ __pycache__
 
 Only include the exclusions that match your project. Do not accidentally exclude files the Dockerfile needs.
 
-## 8. Scan and verify images
+## 9. Scan and verify images
 
 Image scanning can find known vulnerable packages. It is one input to risk management, not proof that an image is safe.
 
@@ -121,7 +140,7 @@ Useful topics to learn:
 - Base-image patch cadence.
 - Rebuilding when dependencies or base images change.
 
-## 9. Do not expose internal services unnecessarily
+## 10. Do not expose internal services unnecessarily
 
 In a Compose stack, publish only the ports that host users or external clients need.
 
