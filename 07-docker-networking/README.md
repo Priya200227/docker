@@ -144,4 +144,4 @@ The exact implementation can differ across Docker Desktop, Linux and networking 
 
 ---
 
-**← Previous:** [Volumes and Storage](../06-volumes-and-storage/README.md) | **Next →:** [Docker Compose](../08-docker-compose/README.md)
+**← Previous** [Volumes and Storage](../06-volumes-and-storage/README.md) | **Next →** [Docker Compose](../08-docker-compose/README.md)
