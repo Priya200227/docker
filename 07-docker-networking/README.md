@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** Docker — Networking
+> **Section:** Docker - Networking
 >
 > **Purpose:** Understand bridge networks, container DNS, host-to-container port publishing, outbound NAT and communication between application services.
 
@@ -69,8 +69,8 @@ The syntax is:
 -p HOST_PORT:CONTAINER_PORT
 ```
 
-- Host port: `8080` — where the host/browser connects.
-- Container port: `80` — where Nginx listens inside its container.
+- Host port: `8080` - where the host/browser connects.
+- Container port: `80` - where Nginx listens inside its container.
 
 Now open `http://localhost:8080` on the host.
 
@@ -139,8 +139,8 @@ The exact implementation can differ across Docker Desktop, Linux and networking 
 - [Docker network drivers](https://docs.docker.com/engine/network/drivers/)
 - [Docker bridge networks](https://docs.docker.com/engine/network/drivers/bridge/)
 - [Compose networking](https://docs.docker.com/compose/how-tos/networking/)
-- KodeKloud — [How Docker Networking Actually Works](https://youtu.be/W7X6u2BGVRY)
-- Ansh Lamba — [Docker Tutorial, networking and microservices project](https://youtu.be/nAHx_uSBfTg?si=Q2LEJ3WT9_sAtcnd)
+- KodeKloud - [How Docker Networking Actually Works](https://youtu.be/W7X6u2BGVRY)
+- Ansh Lamba - [Docker Tutorial, networking and microservices project](https://youtu.be/nAHx_uSBfTg?si=Q2LEJ3WT9_sAtcnd)
 
 ---
 
