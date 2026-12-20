@@ -1,8 +1,8 @@
-# 04. Dockerfile and Image Building
+# Dockerfile and Image Building
 
 > [!NOTE]
 >
-> **Section:** Docker — Dockerfiles and Image Building
+> **Section:** Docker - Dockerfiles and Image Building
 >
 > **Purpose:** Learn Dockerfile instructions, build context, .dockerignore, layer caching, multi-stage builds and safe image construction.
 
@@ -26,7 +26,6 @@ Dockerfile + build context
 
 <figure>
   <img src="../assets/diagrams/04-dockerfile-build-cache.svg" alt="Dockerfile instructions, image layers, cache and multi-stage build workflow" width="100%">
-  <figcaption>How Docker builds, caches and runs an image.</figcaption>
 </figure>
 
 ## 2. Common Dockerfile instructions
@@ -227,10 +226,9 @@ References: [Build secrets](https://docs.docker.com/build/building/secrets/).
 - [Build cache](https://docs.docker.com/build/cache/)
 - [Multi-stage builds](https://docs.docker.com/build/building/multi-stage/)
 - [Build secrets](https://docs.docker.com/build/building/secrets/)
-- Codebasics — Docker Cheat Sheet, page 2
-- ByteMonk — Docker in 2026: layer ordering, non-root users and image hardening
+- Codebasics - [Docker Cheat Sheet, page 2](../assets/Introduction-to-Docker.pdf)
+- ByteMonk - [Docker in 2026: layer ordering, non-root users and image hardening](https://youtu.be/aaIw2cXRjEc?si=BdcZ-YfXBOhSMHpt)
 
 ---
 
-**← Previous:** [Images, Containers and Registries](../03-images-containers-and-registries/README.md)  
-**Next →:** [Docker CLI and Container Lifecycle](../05-docker-cli-and-container-lifecycle/README.md)
+**← Previous** [Images, Containers and Registries](../03-images-containers-and-registries/README.md) | **Next →** [Docker CLI and Container Lifecycle](../05-docker-cli-and-container-lifecycle/README.md)
