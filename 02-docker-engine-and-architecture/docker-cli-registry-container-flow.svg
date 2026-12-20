@@ -1,16 +1,112 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900"><defs><style>
-.title{font:700 36px Arial,sans-serif;fill:#f8fafc}.sub{font:18px Arial,sans-serif;fill:#a9b7ca}
-.h{font:700 21px Arial,sans-serif;fill:#f8fafc}.t{font:17px Arial,sans-serif;fill:#e2e8f0}
-.s{font:15px Arial,sans-serif;fill:#a9b7ca}.code{font:15px Consolas,monospace;fill:#dbeafe}
-.box{stroke-width:2}.arrow{fill:none;stroke:#cbd5e1;stroke-width:3;marker-end:url(#arr)}
-</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="#cbd5e1"/></marker></defs><rect width="1500" height="900" fill="#101722"/>
-<text x="750" y="55" text-anchor="middle" class="title">Docker CLI → Daemon → Registry → Container</text><text x="750" y="88" text-anchor="middle" class="sub">What happens when you run an image that may not exist locally?</text>
-<rect x="45" y="330" width="170" height="135" rx="16" fill="#263244" stroke="#64748b" class="box"/><text x="130" y="375" text-anchor="middle" class="h">Developer</text><text x="130" y="415" text-anchor="middle" class="s">docker run</text>
-<rect x="265" y="330" width="205" height="135" rx="16" fill="#1e3a5f" stroke="#60a5fa" class="box"/><text x="367" y="375" text-anchor="middle" class="h">Docker CLI</text><text x="367" y="415" text-anchor="middle" class="code">docker run</text><text x="367" y="443" text-anchor="middle" class="s">Sends API request</text><path d="M215 397 H255" class="arrow"/>
-<rect x="520" y="250" width="390" height="300" rx="20" fill="#17283d" stroke="#60a5fa" class="box"/><text x="715" y="295" text-anchor="middle" class="h">Docker daemon (dockerd)</text><rect x="575" y="335" width="280" height="80" rx="12" fill="#263244"/><text x="715" y="370" text-anchor="middle" class="t">Check local image store</text><text x="715" y="398" text-anchor="middle" class="s">Is my-api:1.0 available?</text><rect x="575" y="445" width="280" height="70" rx="12" fill="#0f766e"/><text x="715" y="488" text-anchor="middle" class="t">Create / start container</text><path d="M470 397 H510" class="arrow"/>
-<rect x="1080" y="145" width="350" height="185" rx="18" fill="#30213f" stroke="#c084fc" class="box"/><text x="1255" y="190" text-anchor="middle" class="h">Registry</text><text x="1255" y="230" text-anchor="middle" class="t">Docker Hub / private registry</text><text x="1255" y="270" text-anchor="middle" class="code">my-api:1.0</text><text x="1255" y="302" text-anchor="middle" class="s">Stores and distributes images</text><path d="M910 350 H1040 V260 H1070" class="arrow"/><text x="990" y="330" text-anchor="middle" class="s">If image is missing: pull</text><path d="M1070 300 H1000 V475 H920" class="arrow"/><text x="1010" y="500" text-anchor="middle" class="s">Downloaded image layers</text>
-<rect x="1000" y="580" width="210" height="145" rx="16" fill="#1d4ed8" stroke="#60a5fa" class="box"/><text x="1105" y="625" text-anchor="middle" class="h">Image</text><text x="1105" y="665" text-anchor="middle" class="t">Read-only layers</text><text x="1105" y="695" text-anchor="middle" class="s">Reusable template</text><path d="M855 480 H980 V650 H990" class="arrow"/>
-<rect x="1250" y="580" width="210" height="145" rx="16" fill="#15372e" stroke="#34d399" class="box"/><text x="1355" y="625" text-anchor="middle" class="h">Container</text><text x="1355" y="665" text-anchor="middle" class="t">Running process</text><text x="1355" y="695" text-anchor="middle" class="s">From the image</text><path d="M1210 650 H1240" class="arrow"/>
-<rect x="1250" y="765" width="210" height="80" rx="14" fill="#6b3b22" stroke="#f59e0b" class="box"/><text x="1355" y="797" text-anchor="middle" class="t">Writable layer</text><text x="1355" y="825" text-anchor="middle" class="s">Container-specific changes</text><path d="M1355 725 V755" class="arrow"/>
-<rect x="45" y="600" width="865" height="245" rx="18" fill="#263244"/><text x="477" y="650" text-anchor="middle" class="h">Remember the responsibilities</text><text x="477" y="695" text-anchor="middle" class="t">CLI sends commands; daemon manages local Docker objects.</text><text x="477" y="735" text-anchor="middle" class="t">Registry stores images; it does not run your containers.</text><text x="477" y="775" text-anchor="middle" class="t">One image can create many containers; each gets its own writable layer.</text><text x="750" y="875" text-anchor="middle" class="s">docker build creates an image • docker pull downloads an image • docker run creates and starts a container</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1550" height="1040" viewBox="0 0 1550 1040">
+<defs>
+  <style>
+    .title{font:700 38px Arial,sans-serif;fill:#f8fafc}
+    .sub{font:18px Arial,sans-serif;fill:#a9b7ca}
+    .h{font:700 22px Arial,sans-serif;fill:#f8fafc}
+    .t{font:17px Arial,sans-serif;fill:#e2e8f0}
+    .s{font:15px Arial,sans-serif;fill:#a9b7ca}
+    .code{font:16px Consolas,monospace;fill:#dbeafe}
+    .label{font:700 15px Arial,sans-serif}
+    .arrow{fill:none;stroke:#cbd5e1;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowGrey)}
+    .yes{fill:none;stroke:#34d399;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowGreen)}
+    .no{fill:none;stroke:#c084fc;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowPurple)}
+    .pull{fill:none;stroke:#f59e0b;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrowAmber)}
+    .card{stroke-width:2}
+  </style>
+  <marker id="arrowGrey" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L11 5.5 L0 11 Z" fill="#cbd5e1"/></marker>
+  <marker id="arrowGreen" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L11 5.5 L0 11 Z" fill="#34d399"/></marker>
+  <marker id="arrowPurple" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L11 5.5 L0 11 Z" fill="#c084fc"/></marker>
+  <marker id="arrowAmber" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L11 5.5 L0 11 Z" fill="#f59e0b"/></marker>
+</defs>
+
+<rect width="1550" height="1040" fill="#101722"/>
+<text x="775" y="62" text-anchor="middle" class="title">Docker CLI → Daemon → Registry → Container</text>
+<text x="775" y="100" text-anchor="middle" class="sub">What happens when you run an image that may not exist locally?</text>
+
+<!-- Primary command flow -->
+<rect x="45" y="365" width="175" height="125" rx="18" fill="#263244" stroke="#64748b" class="card"/>
+<text x="132" y="408" text-anchor="middle" class="h">Developer</text>
+<text x="132" y="447" text-anchor="middle" class="code">docker run</text>
+<text x="132" y="472" text-anchor="middle" class="s">Requests a container</text>
+
+<rect x="275" y="365" width="220" height="125" rx="18" fill="#1e3a5f" stroke="#60a5fa" class="card"/>
+<text x="385" y="408" text-anchor="middle" class="h">Docker CLI</text>
+<text x="385" y="447" text-anchor="middle" class="code">docker run</text>
+<text x="385" y="472" text-anchor="middle" class="s">Sends Engine API request</text>
+
+<path d="M220 427 H265" class="arrow"/>
+<text x="242" y="402" text-anchor="middle" class="s">command</text>
+
+<!-- Daemon enclosure -->
+<rect x="550" y="235" width="420" height="370" rx="22" fill="#17283d" stroke="#60a5fa" class="card"/>
+<text x="760" y="282" text-anchor="middle" class="h">Docker daemon (dockerd)</text>
+<text x="760" y="311" text-anchor="middle" class="s">Manages images, containers and other Docker objects</text>
+<path d="M495 427 H580" class="arrow"/>
+<text x="535" y="402" text-anchor="middle" class="s">Engine API</text>
+
+<!-- Local image decision -->
+<polygon points="760,360 875,445 760,530 645,445" fill="#263244" stroke="#94a3b8" stroke-width="2.5"/>
+<text x="760" y="432" text-anchor="middle" class="h">Image found</text>
+<text x="760" y="460" text-anchor="middle" class="h">locally?</text>
+<text x="760" y="485" text-anchor="middle" class="s">my-api:1.0</text>
+
+<!-- Branch yes -->
+<path d="M760 530 V625 H650 V670" class="yes"/>
+<rect x="610" y="566" width="80" height="32" rx="9" fill="#123b32" stroke="#34d399"/>
+<text x="650" y="588" text-anchor="middle" class="label" fill="#6ee7b7">YES</text>
+<text x="600" y="643" text-anchor="end" class="s">Reuse local image</text>
+
+<!-- Branch no -->
+<path d="M875 445 H1025 V340 H1090" class="no"/>
+<rect x="930" y="410" width="70" height="32" rx="9" fill="#30213f" stroke="#c084fc"/>
+<text x="965" y="432" text-anchor="middle" class="label" fill="#d8b4fe">NO</text>
+<text x="1010" y="380" text-anchor="end" class="s">Image is missing</text>
+
+<!-- Registry -->
+<rect x="1090" y="250" width="390" height="175" rx="20" fill="#30213f" stroke="#c084fc" class="card"/>
+<text x="1285" y="292" text-anchor="middle" class="h">Registry</text>
+<text x="1285" y="329" text-anchor="middle" class="t">Docker Hub / private registry</text>
+<text x="1285" y="366" text-anchor="middle" class="code">my-api:1.0</text>
+<text x="1285" y="397" text-anchor="middle" class="s">Stores and distributes images</text>
+
+<!-- Registry to local image store -->
+<path d="M1285 425 V625 H900 V670" class="pull"/>
+<rect x="1085" y="588" width="170" height="32" rx="9" fill="#3b2b18" stroke="#f59e0b"/>
+<text x="1170" y="610" text-anchor="middle" class="label" fill="#fcd34d">PULL IMAGE LAYERS</text>
+
+<!-- Local image store -->
+<rect x="550" y="670" width="420" height="145" rx="18" fill="#1d3b61" stroke="#60a5fa" class="card"/>
+<text x="760" y="713" text-anchor="middle" class="h">Local image store</text>
+<text x="760" y="752" text-anchor="middle" class="t">Image available to the daemon</text>
+<text x="760" y="783" text-anchor="middle" class="s">Read-only image layers • reusable template</text>
+
+<!-- Create/start stage and container -->
+<rect x="1010" y="685" width="195" height="115" rx="16" fill="#0f766e" stroke="#34d399" class="card"/>
+<text x="1107" y="728" text-anchor="middle" class="h">Create / start</text>
+<text x="1107" y="764" text-anchor="middle" class="t">Container</text>
+<text x="1107" y="787" text-anchor="middle" class="s">from image</text>
+
+<path d="M970 742 H1000" class="arrow"/>
+<text x="985" y="715" text-anchor="middle" class="s">image ready</text>
+
+<rect x="1250" y="685" width="245" height="115" rx="16" fill="#15372e" stroke="#34d399" class="card"/>
+<text x="1372" y="728" text-anchor="middle" class="h">Running container</text>
+<text x="1372" y="764" text-anchor="middle" class="t">Main application process</text>
+<text x="1372" y="787" text-anchor="middle" class="s">Started from the image</text>
+<path d="M1205 742 H1240" class="arrow"/>
+
+<!-- Writable layer -->
+<rect x="1250" y="840" width="245" height="85" rx="14" fill="#5a351e" stroke="#f59e0b" class="card"/>
+<text x="1372" y="875" text-anchor="middle" class="h">Writable layer</text>
+<text x="1372" y="902" text-anchor="middle" class="s">Container-specific changes</text>
+<path d="M1372 800 V830" class="arrow"/>
+
+<!-- Responsibility strip -->
+<rect x="45" y="850" width="1150" height="105" rx="18" fill="#263244" stroke="#475569" stroke-width="1.5"/>
+<text x="620" y="885" text-anchor="middle" class="h">Remember the responsibilities</text>
+<text x="620" y="918" text-anchor="middle" class="t">CLI sends commands • daemon manages local Docker objects • registry stores and distributes images</text>
+<text x="620" y="942" text-anchor="middle" class="s">One image can create many containers; each container gets its own writable layer.</text>
+
+<text x="775" y="1000" text-anchor="middle" class="s">docker build creates an image  •  docker pull downloads an image  •  docker run creates and starts a container</text>
 </svg>
