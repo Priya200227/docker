@@ -131,7 +131,7 @@ docker rmi <image>
 - [Docker Hub](https://hub.docker.com/)
 - [Docker image reference](https://docs.docker.com/reference/cli/docker/image/)
 - Codebasics - [Introduction to Docker](../assets/Introduction-to-Docker.pdf)
-- Apna College - Docker Cheat Sheet, page 1
+- Apna College - [Docker Cheat Sheet, page 1](../assets/Docker-CheatSheet-ApnaCollege.pdf)
 - Tech With Diego - Docker in 4 Minutes
 
 ---
