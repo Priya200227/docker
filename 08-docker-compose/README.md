@@ -10,7 +10,7 @@
 
 ## 1. What is Docker Compose?
 
-Docker Compose is a tool for defining and running a multi-container application from a YAML file, commonly named `compose.yaml`.
+Docker Compose is a tool for defining and running a multi-container application from a YAML file, commonly named `compose.yaml` (yet another markup language)
 
 Instead of running several long `docker run` commands manually, define the application services, networks, volumes, environment and startup relationships once.
 
