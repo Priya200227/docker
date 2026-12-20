@@ -12,7 +12,6 @@ Docker packages and isolates processes, but a container is not automatically a s
 
 <figure>
   <img src="../assets/diagrams/09-docker-security-checklist.svg" alt="Docker security checklist: trusted base, non-root, secret handling, least privilege, scanning and healthchecks" width="100%">
-  <figcaption>Secure the build inputs, image contents and runtime configuration.</figcaption>
 </figure>
 
 ## 1. Use trusted and maintained base images
