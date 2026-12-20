@@ -1,4 +1,4 @@
-# 07. Docker Networking
+# Docker Networking
 
 > [!NOTE]
 >
@@ -140,9 +140,8 @@ The exact implementation can differ across Docker Desktop, Linux and networking 
 - [Docker bridge networks](https://docs.docker.com/engine/network/drivers/bridge/)
 - [Compose networking](https://docs.docker.com/compose/how-tos/networking/)
 - KodeKloud — [How Docker Networking Actually Works](https://youtu.be/W7X6u2BGVRY)
-- Ansh Lamba — Docker Tutorial, networking and microservices project
+- Ansh Lamba — [Docker Tutorial, networking and microservices project](https://youtu.be/nAHx_uSBfTg?si=Q2LEJ3WT9_sAtcnd)
 
 ---
 
-**← Previous:** [Volumes and Storage](../06-volumes-and-storage/README.md)  
-**Next →:** [Docker Compose](../08-docker-compose/README.md)
+**← Previous:** [Volumes and Storage](../06-volumes-and-storage/README.md) | **Next →:** [Docker Compose](../08-docker-compose/README.md)
