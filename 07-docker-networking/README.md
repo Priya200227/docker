@@ -126,6 +126,20 @@ On common Linux bridge networking paths:
 
 The exact implementation can differ across Docker Desktop, Linux and networking modes. Learn the conceptual path first; then inspect the current host implementation.
 
+
+<figure>
+  <img src="../assets/diagrams/11-linux-bridge-networking-under-the-hood.svg" alt="Linux Docker bridge networking showing container network namespaces, eth0 interfaces, virtual Ethernet pairs, bridge switching, host NAT and published-port forwarding" width="100%">
+  <figcaption>High-level Linux networking path: veth pairs connect container interfaces to the bridge; host packet rules handle outbound masquerading and published-port forwarding. Exact implementation varies by platform and network mode.</figcaption>
+</figure>
+
+### Read the diagram in three paths
+
+1. **Inbound published traffic:** browser → host port 8080 → host forwarding/DNAT rules → Docker bridge → host-side veth → container `eth0` → application listening on `0.0.0.0:8000`.
+2. **Outbound traffic:** application → container `eth0` → veth pair → bridge → host masquerading/SNAT → host network interface → Internet.
+3. **Container-to-container traffic:** containers on the same user-defined bridge communicate through that bridge. In Compose, service-name DNS (for example, `db`) resolves the destination container; publishing a host port is not required for this internal connection.
+
+The drawing represents a common Linux bridge setup. Docker Desktop adds a VM boundary, and firewall backends/rootless networking can change the plumbing.
+
 ## Quick self-check
 
 1. Why does `localhost` from the API container not reach the DB container?

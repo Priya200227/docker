@@ -13,14 +13,18 @@ A structured Docker learning repository built while studying container fundament
 | [02. Docker Engine & Architecture](./02-docker-engine-and-architecture/README.md) | CLI, API, daemon, containerd, registries | Trace what happens when a Docker command runs |
 | [03. Images, Containers & Registries](./03-images-containers-and-registries/README.md) | Layers, writable layer, tags, pull/push | Build, identify, run and manage images/containers |
 | [04. Dockerfile & Image Building](./04-dockerfile-and-image-building/README.md) | Instructions, build context, caching, multi-stage | Build a reproducible Python application image |
-| [05. Docker CLI & Container Lifecycle](./05-docker-cli-and-container-lifecycle/README.md) | Everyday commands, lifecycle, inspection | Operate and inspect containers confidently |
+| [05. Docker CLI & Container Lifecycle](./05-docker-cli-and-container-lifecycle_commands/README.md) | Everyday commands, lifecycle, inspection | Operate and inspect containers confidently |
 | [06. Volumes & Storage](./06-volumes-and-storage/README.md) | Writable layer, named volumes, bind mounts, tmpfs | Persist database and application data correctly |
 | [07. Docker Networking](./07-docker-networking/README.md) | Bridge, DNS, port publishing, NAT | Make containers communicate safely |
 | [08. Docker Compose](./08-docker-compose/README.md) | Services, networks, volumes, healthchecks | Run multi-container applications from one YAML file |
-| [09. Dockerizing Python & FastAPI](./09-dockerizing-python-fastapi/README.md) | Dockerfile + Compose + PostgreSQL | Containerize a working Python API and database |
+| [09. Dockerizing Python & FastAPI](./09-dockerizing-python-fastapi_project/README.md) | Dockerfile + Compose + PostgreSQL | Containerize a working Python API and database |
 | [10. Security & Best Practices](./10-security-and-best-practices/README.md) | Non-root users, secrets, image hygiene, limits | Avoid common insecure Docker patterns |
 | [11. Troubleshooting & Command Cheatsheet](./11-troubleshooting-and-cheatsheet/README.md) | Logs, inspect, stats, common failures | Diagnose the layer where a containerized app fails |
 
+## Visual diagrams
+
+- [Linux bridge networking under the hood](./assets/diagrams/11-linux-bridge-networking-under-the-hood.svg)
+- [Dockerfile CMD vs ENTRYPOINT](./assets/diagrams/12-cmd-vs-entrypoint.svg)
 
 ## Recommended study order
 

@@ -176,6 +176,15 @@ docker build --target builder -t my-api:builder .
 | Easily replaced by `docker run IMAGE command` | Remains the executable unless explicitly overridden |
 | Can provide default arguments to ENTRYPOINT | Often paired with CMD for default arguments |
 
+The execution diagrams below show how the default command is selected and what changes when arguments are supplied to `docker run`.
+
+<figure>
+  <img src="../assets/diagrams/12-cmd-vs-entrypoint.svg" alt="Docker CMD and ENTRYPOINT combinations, runtime overrides and exec versus shell form" width="100%">
+  <figcaption>CMD supplies defaults. ENTRYPOINT defines the executable. With exec-form ENTRYPOINT and CMD, runtime arguments replace the CMD arguments and are appended to the ENTRYPOINT.</figcaption>
+</figure>
+
+**Remember:** with CMD alone, `docker run IMAGE other-command` replaces the default CMD. With exec-form ENTRYPOINT plus CMD, the runtime command becomes arguments to the ENTRYPOINT. Use `--entrypoint` only when you intentionally need to replace the configured executable.
+
 Prefer exec form for the main process:
 
 ```dockerfile
@@ -231,4 +240,4 @@ References: [Build secrets](https://docs.docker.com/build/building/secrets/).
 
 ---
 
-**← Previous** [Images, Containers and Registries](../03-images-containers-and-registries/README.md) | **Next →** [Docker CLI and Container Lifecycle](../05-docker-cli-and-container-lifecycle/README.md)
+**← Previous** [Images, Containers and Registries](../03-images-containers-and-registries/README.md) | **Next →** [Docker CLI and Container Lifecycle](../05-docker-cli-and-container-lifecycle_commands/README.md)

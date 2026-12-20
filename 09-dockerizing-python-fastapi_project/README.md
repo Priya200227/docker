@@ -27,7 +27,7 @@ The important addresses are different:
 ## 2. Project structure
 
 ```text
-09-dockerizing-python-fastapi/
+09-dockerizing-python-fastapi_project/
 ├── app/
 │   └── main.py
 ├── Dockerfile

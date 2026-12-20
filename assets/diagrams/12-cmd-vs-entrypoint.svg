@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120">
+<defs>
+<style>
+.title{font:700 38px Arial,sans-serif;fill:#f8fafc}.sub{font:18px Arial,sans-serif;fill:#a9b7ca}
+.h{font:700 23px Arial,sans-serif;fill:#f8fafc}.t{font:17px Arial,sans-serif;fill:#e2e8f0}
+.s{font:15px Arial,sans-serif;fill:#a9b7ca}.code{font:16px Consolas,monospace;fill:#dbeafe}
+.arrow{stroke:#cbd5e1;stroke-width:3;fill:none;marker-end:url(#arr)}
+</style>
+<marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="#cbd5e1"/></marker>
+</defs>
+<rect width="1600" height="1120" fill="#0f172a"/>
+<text x="800" y="62" text-anchor="middle" class="title">Dockerfile CMD vs ENTRYPOINT</text>
+<text x="800" y="100" text-anchor="middle" class="sub">CMD provides defaults; ENTRYPOINT defines the executable; runtime arguments can replace defaults</text>
+
+<!-- CMD only -->
+<rect x="55" y="145" width="710" height="370" rx="22" fill="#17263b" stroke="#60a5fa" stroke-width="2"/>
+<text x="410" y="190" text-anchor="middle" class="h">A. CMD only</text>
+<rect x="100" y="225" width="620" height="75" rx="12" fill="#1d4ed8"/>
+<text x="410" y="255" text-anchor="middle" class="code">CMD ["python", "app.py"]</text>
+<text x="410" y="282" text-anchor="middle" class="s">Default command and arguments</text>
+<path d="M410 300 V340" class="arrow"/>
+<rect x="100" y="350" width="275" height="120" rx="14" fill="#263244"/>
+<text x="237" y="388" text-anchor="middle" class="t">docker run my-image</text>
+<text x="237" y="430" text-anchor="middle" class="code">python app.py</text>
+<rect x="445" y="350" width="275" height="120" rx="14" fill="#263244"/>
+<text x="582" y="388" text-anchor="middle" class="t">docker run my-image</text>
+<text x="582" y="417" text-anchor="middle" class="code">python worker.py</text>
+<text x="582" y="445" text-anchor="middle" class="s">Replaces the CMD</text>
+
+<!-- ENTRYPOINT + CMD -->
+<rect x="835" y="145" width="710" height="370" rx="22" fill="#172d2d" stroke="#34d399" stroke-width="2"/>
+<text x="1190" y="190" text-anchor="middle" class="h">B. ENTRYPOINT + CMD (common pattern)</text>
+<rect x="880" y="220" width="620" height="65" rx="12" fill="#0f766e"/>
+<text x="1190" y="260" text-anchor="middle" class="code">ENTRYPOINT ["python"]</text>
+<rect x="880" y="295" width="620" height="65" rx="12" fill="#1d4ed8"/>
+<text x="1190" y="335" text-anchor="middle" class="code">CMD ["app.py"]</text>
+<path d="M1190 360 V390" class="arrow"/>
+<rect x="880" y="400" width="285" height="80" rx="12" fill="#263244"/>
+<text x="1022" y="432" text-anchor="middle" class="code">docker run my-image</text>
+<text x="1022" y="460" text-anchor="middle" class="t">python app.py</text>
+<rect x="1200" y="400" width="300" height="80" rx="12" fill="#263244"/>
+<text x="1350" y="432" text-anchor="middle" class="code">docker run my-image</text>
+<text x="1350" y="460" text-anchor="middle" class="t">worker.py → python worker.py</text>
+
+<!-- Override ENTRYPOINT -->
+<rect x="55" y="555" width="710" height="230" rx="22" fill="#29243a" stroke="#c084fc" stroke-width="2"/>
+<text x="410" y="600" text-anchor="middle" class="h">C. Override ENTRYPOINT when needed</text>
+<text x="105" y="655" class="code">docker run --entrypoint sh my-image -c "echo hi"</text>
+<path d="M410 680 V715" class="arrow"/>
+<text x="410" y="750" text-anchor="middle" class="t">Runs sh instead of the image's configured executable</text>
+
+<!-- Rules -->
+<rect x="835" y="555" width="710" height="230" rx="22" fill="#33291c" stroke="#f59e0b" stroke-width="2"/>
+<text x="1190" y="600" text-anchor="middle" class="h">D. The rules to remember</text>
+<text x="885" y="650" class="t">• CMD only: runtime command replaces the default CMD.</text>
+<text x="885" y="690" class="t">• ENTRYPOINT + CMD (exec form): CMD becomes default arguments.</text>
+<text x="885" y="730" class="t">• Runtime arguments replace CMD arguments, not ENTRYPOINT.</text>
+<text x="885" y="770" class="s">• --entrypoint explicitly overrides ENTRYPOINT.</text>
+
+<!-- exec vs shell -->
+<rect x="55" y="825" width="1490" height="235" rx="22" fill="#182334" stroke="#64748b" stroke-width="2"/>
+<text x="800" y="870" text-anchor="middle" class="h">E. Exec form vs Shell form</text>
+<rect x="105" y="900" width="640" height="105" rx="14" fill="#123a32" stroke="#34d399"/>
+<text x="425" y="935" text-anchor="middle" class="code">CMD ["python", "app.py"]</text>
+<text x="425" y="970" text-anchor="middle" class="t">Exec form: application is the main container process (PID 1)</text>
+<rect x="855" y="900" width="640" height="105" rx="14" fill="#3b2529" stroke="#fb7185"/>
+<text x="1175" y="935" text-anchor="middle" class="code">CMD python app.py</text>
+<text x="1175" y="970" text-anchor="middle" class="t">Shell form: runs through /bin/sh -c</text>
+<text x="800" y="1035" text-anchor="middle" class="s">Exec form is generally preferred for long-running app processes because signals reach the process more predictably.</text>
+</svg>
