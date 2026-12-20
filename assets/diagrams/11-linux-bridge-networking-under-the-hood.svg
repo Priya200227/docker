@@ -1,115 +1,139 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080">
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1320" viewBox="0 0 1800 1320">
 <defs>
-  <style>
-    .title{font:700 38px Arial,sans-serif;fill:#f8fafc}.sub{font:18px Arial,sans-serif;fill:#a9b7ca}
-    .h{font:700 23px Arial,sans-serif;fill:#f8fafc}.t{font:17px Arial,sans-serif;fill:#e2e8f0}
-    .s{font:15px Arial,sans-serif;fill:#a9b7ca}.code{font:16px Consolas,monospace;fill:#dbeafe}
-    .line{fill:none;stroke:#cbd5e1;stroke-width:3;marker-end:url(#arr)}
-    .out{fill:none;stroke:#34d399;stroke-width:4;marker-end:url(#green)}
-    .in{fill:none;stroke:#60a5fa;stroke-width:4;marker-end:url(#blue)}
-    .internal{fill:none;stroke:#c084fc;stroke-width:4;marker-end:url(#purple)}
-  </style>
-  <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="#cbd5e1"/></marker>
-  <marker id="green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="#34d399"/></marker>
-  <marker id="blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="#60a5fa"/></marker>
-  <marker id="purple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="#c084fc"/></marker>
+ <style>
+  .title{font:700 38px Arial,sans-serif;fill:#f8fafc}
+  .subtitle{font:18px Arial,sans-serif;fill:#a9b7ca}
+  .panelTitle{font:700 24px Arial,sans-serif;fill:#f8fafc}
+  .h{font:700 19px Arial,sans-serif;fill:#f8fafc}
+  .body{font:16px Arial,sans-serif;fill:#e2e8f0}
+  .small{font:14px Arial,sans-serif;fill:#a9b7ca}
+  .code{font:15px Consolas,monospace;fill:#dbeafe}
+  .num{font:700 15px Arial,sans-serif;fill:#0f172a}
+  .arrowBlue{fill:none;stroke:#60a5fa;stroke-width:4;stroke-linecap:round;marker-end:url(#blue)}
+  .arrowGreen{fill:none;stroke:#34d399;stroke-width:4;stroke-linecap:round;marker-end:url(#green)}
+  .arrowPurple{fill:none;stroke:#c084fc;stroke-width:4;stroke-linecap:round;marker-end:url(#purple)}
+  .arrowGrey{fill:none;stroke:#cbd5e1;stroke-width:3.5;stroke-linecap:round;marker-end:url(#grey)}
+  .labelBlue{font:700 13px Arial,sans-serif;fill:#93c5fd}
+  .labelGreen{font:700 13px Arial,sans-serif;fill:#6ee7b7}
+  .labelPurple{font:700 13px Arial,sans-serif;fill:#d8b4fe}
+ </style>
+ <marker id="blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L12 6 L0 12 Z" fill="#60a5fa"/></marker>
+ <marker id="green" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L12 6 L0 12 Z" fill="#34d399"/></marker>
+ <marker id="purple" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L12 6 L0 12 Z" fill="#c084fc"/></marker>
+ <marker id="grey" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L12 6 L0 12 Z" fill="#cbd5e1"/></marker>
 </defs>
-<rect width="1600" height="1080" fill="#0f172a"/>
-<text x="800" y="62" text-anchor="middle" class="title">Docker Bridge Networking — What Happens Underneath?</text>
-<text x="800" y="100" text-anchor="middle" class="sub">Simplified Linux bridge path: container network namespaces, veth pairs, bridge switching and host NAT</text>
+<rect width="1800" height="1320" fill="#0b1220"/>
+<text x="900" y="58" text-anchor="middle" class="title">Docker Bridge Networking — Three Traffic Paths</text>
+<text x="900" y="94" text-anchor="middle" class="subtitle">Read each row from left to right. Every arrow shows the direction the packet travels.</text>
 
-<!-- host boundary -->
-<rect x="255" y="145" width="1290" height="775" rx="26" fill="#111f32" stroke="#64748b" stroke-width="3"/>
-<text x="285" y="185" class="h">LINUX HOST</text>
+<!-- PATH 1: INBOUND -->
+<rect x="35" y="135" width="1730" height="330" rx="24" fill="#111f32" stroke="#60a5fa" stroke-width="2"/>
+<circle cx="78" cy="181" r="20" fill="#60a5fa"/><text x="78" y="187" text-anchor="middle" class="num">1</text>
+<text x="115" y="189" class="panelTitle">Inbound: browser on the host → API container</text>
+<text x="115" y="218" class="small">Example: publish host port 8080 to container port 8000 (docker run -p 8080:8000)</text>
 
-<!-- client and Internet -->
-<rect x="35" y="280" width="175" height="130" rx="18" fill="#243447" stroke="#60a5fa" stroke-width="2"/>
-<text x="122" y="328" text-anchor="middle" class="h">Browser</text>
-<text x="122" y="360" text-anchor="middle" class="code">localhost:8080</text>
-<text x="122" y="387" text-anchor="middle" class="s">Host client</text>
+<!-- Inbound boxes -->
+<rect x="65" y="270" width="195" height="125" rx="16" fill="#263244" stroke="#94a3b8" stroke-width="2"/>
+<text x="162" y="312" text-anchor="middle" class="h">Browser</text><text x="162" y="345" text-anchor="middle" class="code">localhost:8080</text><text x="162" y="373" text-anchor="middle" class="small">Host client</text>
 
-<rect x="1320" y="35" width="230" height="85" rx="16" fill="#243447" stroke="#34d399" stroke-width="2"/>
-<text x="1435" y="70" text-anchor="middle" class="h">Internet</text>
-<text x="1435" y="97" text-anchor="middle" class="s">External services</text>
+<rect x="325" y="270" width="215" height="125" rx="16" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2"/>
+<text x="432" y="312" text-anchor="middle" class="h">Published port</text><text x="432" y="345" text-anchor="middle" class="code">HOST :8080</text><text x="432" y="373" text-anchor="middle" class="small">Port mapping</text>
 
-<!-- Host port forwarding -->
-<rect x="300" y="245" width="225" height="115" rx="16" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2"/>
-<text x="412" y="285" text-anchor="middle" class="h">Port publishing</text>
-<text x="412" y="318" text-anchor="middle" class="code">8080 → 8000</text>
-<text x="412" y="342" text-anchor="middle" class="s">Host port → container port</text>
-<path d="M210 345 H290" class="in"/>
-<text x="245" y="324" text-anchor="middle" class="s">request</text>
+<rect x="610" y="270" width="215" height="125" rx="16" fill="#3a2b1d" stroke="#f59e0b" stroke-width="2"/>
+<text x="717" y="312" text-anchor="middle" class="h">Host packet rules</text><text x="717" y="345" text-anchor="middle" class="code">DNAT</text><text x="717" y="373" text-anchor="middle" class="small">Forward to container IP:8000</text>
 
-<!-- netfilter -->
-<rect x="585" y="245" width="240" height="115" rx="16" fill="#3a2b1d" stroke="#f59e0b" stroke-width="2"/>
-<text x="705" y="285" text-anchor="middle" class="h">Host packet rules</text>
-<text x="705" y="318" text-anchor="middle" class="t">DNAT / SNAT</text>
-<text x="705" y="342" text-anchor="middle" class="s">iptables / nftables*</text>
-<path d="M525 302 H575" class="in"/>
+<rect x="895" y="270" width="220" height="125" rx="16" fill="#143a36" stroke="#34d399" stroke-width="2"/>
+<text x="1005" y="312" text-anchor="middle" class="h">Docker bridge</text><text x="1005" y="345" text-anchor="middle" class="body">Software switch</text><text x="1005" y="373" text-anchor="middle" class="small">Forwards to the veth port</text>
 
-<!-- bridge -->
-<rect x="370" y="500" width="900" height="190" rx="22" fill="#143a36" stroke="#34d399" stroke-width="3"/>
-<text x="820" y="540" text-anchor="middle" class="h">Docker bridge network (software switch)</text>
-<text x="820" y="570" text-anchor="middle" class="s">Example: user-defined bridge app-net</text>
-<rect x="435" y="600" width="220" height="60" rx="12" fill="#0f766e"/>
-<text x="545" y="638" text-anchor="middle" class="t">Host bridge interface</text>
-<rect x="1075" y="600" width="150" height="60" rx="12" fill="#0f766e"/>
-<text x="1150" y="638" text-anchor="middle" class="t">Bridge ports</text>
+<rect x="1185" y="270" width="220" height="125" rx="16" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2"/>
+<text x="1295" y="312" text-anchor="middle" class="h">API network namespace</text><text x="1295" y="345" text-anchor="middle" class="code">eth0</text><text x="1295" y="373" text-anchor="middle" class="small">Container interface</text>
 
-<!-- API container net namespace -->
-<rect x="300" y="745" width="430" height="145" rx="18" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2"/>
-<text x="515" y="785" text-anchor="middle" class="h">API container network namespace</text>
-<rect x="345" y="810" width="150" height="55" rx="10" fill="#1d4ed8"/>
-<text x="420" y="845" text-anchor="middle" class="code">eth0</text>
-<rect x="525" y="810" width="165" height="55" rx="10" fill="#334155"/>
-<text x="607" y="835" text-anchor="middle" class="t">FastAPI</text>
-<text x="607" y="855" text-anchor="middle" class="s">0.0.0.0:8000</text>
-<path d="M495 838 H515" class="line"/>
+<rect x="1475" y="270" width="235" height="125" rx="16" fill="#123b32" stroke="#34d399" stroke-width="2"/>
+<text x="1592" y="312" text-anchor="middle" class="h">FastAPI application</text><text x="1592" y="345" text-anchor="middle" class="code">0.0.0.0:8000</text><text x="1592" y="373" text-anchor="middle" class="small">Receives the request</text>
 
-<!-- DB container -->
-<rect x="900" y="745" width="430" height="145" rx="18" fill="#173b36" stroke="#34d399" stroke-width="2"/>
-<text x="1115" y="785" text-anchor="middle" class="h">Database container network namespace</text>
-<rect x="945" y="810" width="150" height="55" rx="10" fill="#0f766e"/>
-<text x="1020" y="845" text-anchor="middle" class="code">eth0</text>
-<rect x="1125" y="810" width="165" height="55" rx="10" fill="#334155"/>
-<text x="1207" y="835" text-anchor="middle" class="t">PostgreSQL</text>
-<text x="1207" y="855" text-anchor="middle" class="s">:5432</text>
-<path d="M1095 838 H1115" class="line"/>
+<path d="M260 333 H315" class="arrowBlue"/><text x="287" y="310" text-anchor="middle" class="labelBlue">HTTP</text>
+<path d="M540 333 H600" class="arrowBlue"/><text x="570" y="310" text-anchor="middle" class="labelBlue">host port</text>
+<path d="M825 333 H885" class="arrowBlue"/><text x="855" y="310" text-anchor="middle" class="labelBlue">DNAT</text>
+<path d="M1115 333 H1175" class="arrowBlue"/><text x="1145" y="310" text-anchor="middle" class="labelBlue">veth pair</text>
+<path d="M1405 333 H1465" class="arrowBlue"/><text x="1435" y="310" text-anchor="middle" class="labelBlue">to app</text>
 
-<!-- veth pairs -->
-<rect x="310" y="420" width="420" height="55" rx="12" fill="#263244" stroke="#60a5fa"/>
-<text x="520" y="455" text-anchor="middle" class="t">veth pair: host end ↔ container eth0</text>
-<path d="M420 475 V590" class="in"/>
-<path d="M420 660 V735" class="in"/>
-<rect x="880" y="420" width="420" height="55" rx="12" fill="#263244" stroke="#34d399"/>
-<text x="1090" y="455" text-anchor="middle" class="t">veth pair: host end ↔ container eth0</text>
-<path d="M1090 475 V590" class="line"/>
-<path d="M1020 660 V735" class="line"/>
+<!-- PATH 2: OUTBOUND -->
+<rect x="35" y="495" width="1730" height="330" rx="24" fill="#10251f" stroke="#34d399" stroke-width="2"/>
+<circle cx="78" cy="541" r="20" fill="#34d399"/><text x="78" y="547" text-anchor="middle" class="num">2</text>
+<text x="115" y="549" class="panelTitle">Outbound: API container → internet</text>
+<text x="115" y="578" class="small">The host translates the container's private source IP so replies can return through the host.</text>
 
-<!-- bridge connections -->
-<path d="M655 630 H1070" class="internal"/>
-<text x="860" y="615" text-anchor="middle" class="s">Same bridge: container-to-container traffic</text>
-<text x="860" y="645" text-anchor="middle" class="code">api → db:5432 (service DNS resolves db)</text>
+<rect x="55" y="630" width="190" height="125" rx="16" fill="#123b32" stroke="#34d399" stroke-width="2"/>
+<text x="150" y="672" text-anchor="middle" class="h">FastAPI app</text><text x="150" y="705" text-anchor="middle" class="code">request to API</text><text x="150" y="733" text-anchor="middle" class="small">Container process</text>
 
-<!-- incoming route -->
-<path d="M412 360 V400 H705 V235" class="in"/>
-<path d="M705 360 V465 H545 V495" class="in"/>
-<text x="730" y="397" class="s">Inbound: DNAT to containerIP:8000</text>
+<rect x="285" y="630" width="180" height="125" rx="16" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2"/>
+<text x="375" y="672" text-anchor="middle" class="h">Container eth0</text><text x="375" y="705" text-anchor="middle" class="code">172.18.0.5</text><text x="375" y="733" text-anchor="middle" class="small">Private container IP</text>
 
-<!-- outbound route -->
-<path d="M607 810 V700 H1360 V360 H825" class="out"/>
-<path d="M825 302 H1305 V120" class="out"/>
-<text x="985" y="720" class="s">Outbound: source address masqueraded to host address</text>
-<rect x="1330" y="245" width="210" height="115" rx="16" fill="#123b32" stroke="#34d399" stroke-width="2"/>
-<text x="1435" y="283" text-anchor="middle" class="h">Host NIC</text>
-<text x="1435" y="315" text-anchor="middle" class="t">Physical network</text>
-<text x="1435" y="340" text-anchor="middle" class="s">Host IP</text>
-<path d="M1435 245 V130" class="out"/>
+<rect x="505" y="630" width="180" height="125" rx="16" fill="#263244" stroke="#60a5fa" stroke-width="2"/>
+<text x="595" y="672" text-anchor="middle" class="h">Veth pair</text><text x="595" y="705" text-anchor="middle" class="body">Virtual cable</text><text x="595" y="733" text-anchor="middle" class="small">Container ↔ host</text>
 
-<!-- legend / note -->
-<rect x="65" y="950" width="1470" height="95" rx="16" fill="#1e293b"/>
-<path d="M100 985 H165" class="in"/><text x="180" y="991" class="s">Inbound published-port path (DNAT)</text>
-<path d="M520 985 H585" class="out"/><text x="600" y="991" class="s">Outbound path (SNAT / masquerading)</text>
-<path d="M1030 985 H1095" class="internal"/><text x="1110" y="991" class="s">Container-to-container path</text>
-<text x="800" y="1025" text-anchor="middle" class="s">*Conceptual Linux path; exact rules and plumbing vary by Docker version, firewall backend, rootless mode and Docker Desktop (which uses a VM boundary).</text>
+<rect x="725" y="630" width="190" height="125" rx="16" fill="#143a36" stroke="#34d399" stroke-width="2"/>
+<text x="820" y="672" text-anchor="middle" class="h">Docker bridge</text><text x="820" y="705" text-anchor="middle" class="body">Software switch</text><text x="820" y="733" text-anchor="middle" class="small">Routes onward via host</text>
+
+<rect x="955" y="630" width="195" height="125" rx="16" fill="#3a2b1d" stroke="#f59e0b" stroke-width="2"/>
+<text x="1052" y="672" text-anchor="middle" class="h">Host NAT rules</text><text x="1052" y="705" text-anchor="middle" class="code">SNAT / MASQUERADE</text><text x="1052" y="733" text-anchor="middle" class="small">Source becomes host IP</text>
+
+<rect x="1190" y="630" width="195" height="125" rx="16" fill="#263244" stroke="#34d399" stroke-width="2"/>
+<text x="1287" y="672" text-anchor="middle" class="h">Host NIC</text><text x="1287" y="705" text-anchor="middle" class="code">192.168.1.10</text><text x="1287" y="733" text-anchor="middle" class="small">Example host IP</text>
+
+<rect x="1425" y="630" width="250" height="125" rx="16" fill="#123b32" stroke="#34d399" stroke-width="2"/>
+<text x="1550" y="672" text-anchor="middle" class="h">Internet / API service</text><text x="1550" y="705" text-anchor="middle" class="body">External destination</text><text x="1550" y="733" text-anchor="middle" class="small">Receives outbound request</text>
+
+<path d="M245 692 H275" class="arrowGreen"/>
+<path d="M465 692 H495" class="arrowGreen"/>
+<path d="M685 692 H715" class="arrowGreen"/>
+<path d="M915 692 H945" class="arrowGreen"/>
+<path d="M1150 692 H1180" class="arrowGreen"/>
+<path d="M1385 692 H1415" class="arrowGreen"/>
+<text x="1052" y="786" text-anchor="middle" class="labelGreen">Example: source 172.18.0.5 is translated to host address 192.168.1.10</text>
+
+<!-- PATH 3: CONTAINER TO CONTAINER -->
+<rect x="35" y="855" width="1730" height="340" rx="24" fill="#211831" stroke="#c084fc" stroke-width="2"/>
+<circle cx="78" cy="901" r="20" fill="#c084fc"/><text x="78" y="907" text-anchor="middle" class="num">3</text>
+<text x="115" y="909" class="panelTitle">Container-to-container: FastAPI → PostgreSQL on the same user-defined bridge</text>
+<text x="115" y="938" class="small">Compose service DNS resolves the name db to the database container's current IP. No host port publishing is needed.</text>
+
+<rect x="55" y="995" width="180" height="125" rx="16" fill="#123b32" stroke="#34d399" stroke-width="2"/>
+<text x="145" y="1037" text-anchor="middle" class="h">FastAPI code</text><text x="145" y="1070" text-anchor="middle" class="body">Connect to db</text><text x="145" y="1098" text-anchor="middle" class="small">Uses service name</text>
+
+<rect x="270" y="995" width="190" height="125" rx="16" fill="#30213f" stroke="#c084fc" stroke-width="2"/>
+<text x="365" y="1037" text-anchor="middle" class="h">Docker DNS</text><text x="365" y="1070" text-anchor="middle" class="code">db → container IP</text><text x="365" y="1098" text-anchor="middle" class="small">Name resolution</text>
+
+<rect x="495" y="995" width="165" height="125" rx="16" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2"/>
+<text x="577" y="1037" text-anchor="middle" class="h">API eth0</text><text x="577" y="1070" text-anchor="middle" class="code">source</text><text x="577" y="1098" text-anchor="middle" class="small">API namespace</text>
+
+<rect x="695" y="995" width="165" height="125" rx="16" fill="#263244" stroke="#60a5fa" stroke-width="2"/>
+<text x="777" y="1037" text-anchor="middle" class="h">API veth</text><text x="777" y="1070" text-anchor="middle" class="body">Host end</text><text x="777" y="1098" text-anchor="middle" class="small">Virtual cable</text>
+
+<rect x="895" y="995" width="190" height="125" rx="16" fill="#143a36" stroke="#34d399" stroke-width="2"/>
+<text x="990" y="1037" text-anchor="middle" class="h">Docker bridge</text><text x="990" y="1070" text-anchor="middle" class="body">Software switch</text><text x="990" y="1098" text-anchor="middle" class="small">Forwards by MAC/IP</text>
+
+<rect x="1120" y="995" width="165" height="125" rx="16" fill="#263244" stroke="#60a5fa" stroke-width="2"/>
+<text x="1202" y="1037" text-anchor="middle" class="h">DB veth</text><text x="1202" y="1070" text-anchor="middle" class="body">Host end</text><text x="1202" y="1098" text-anchor="middle" class="small">Virtual cable</text>
+
+<rect x="1320" y="995" width="165" height="125" rx="16" fill="#1e3a5f" stroke="#60a5fa" stroke-width="2"/>
+<text x="1402" y="1037" text-anchor="middle" class="h">DB eth0</text><text x="1402" y="1070" text-anchor="middle" class="code">destination</text><text x="1402" y="1098" text-anchor="middle" class="small">DB namespace</text>
+
+<rect x="1520" y="995" width="180" height="125" rx="16" fill="#123b32" stroke="#34d399" stroke-width="2"/>
+<text x="1610" y="1037" text-anchor="middle" class="h">PostgreSQL</text><text x="1610" y="1070" text-anchor="middle" class="code">db:5432</text><text x="1610" y="1098" text-anchor="middle" class="small">Database service</text>
+
+<path d="M235 1057 H260" class="arrowPurple"/><text x="247" y="1034" text-anchor="middle" class="labelPurple">DNS</text>
+<path d="M460 1057 H485" class="arrowPurple"/>
+<path d="M660 1057 H685" class="arrowPurple"/>
+<path d="M860 1057 H885" class="arrowPurple"/>
+<path d="M1085 1057 H1110" class="arrowPurple"/>
+<path d="M1285 1057 H1310" class="arrowPurple"/>
+<path d="M1485 1057 H1510" class="arrowPurple"/>
+
+<!-- footer legend -->
+<rect x="35" y="1220" width="1730" height="75" rx="16" fill="#1e293b" stroke="#475569"/>
+<path d="M75 1250 H145" class="arrowBlue"/><text x="160" y="1256" class="small">Inbound published-port traffic (DNAT)</text>
+<path d="M570 1250 H640" class="arrowGreen"/><text x="655" y="1256" class="small">Outbound internet traffic (SNAT / masquerading)</text>
+<path d="M1175 1250 H1245" class="arrowPurple"/><text x="1260" y="1256" class="small">Internal service traffic</text>
+<text x="900" y="1282" text-anchor="middle" class="small">Conceptual Linux bridge paths. Docker Desktop, rootless mode, firewall backend and network driver can change the underlying plumbing.</text>
 </svg>
