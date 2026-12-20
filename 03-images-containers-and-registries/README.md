@@ -136,4 +136,4 @@ docker rmi <image>
 
 ---
 
-**← Previous:** [Docker Engine and Architecture](../02-docker-engine-and-architecture/README.md) | **Next →:** [Dockerfile and Image Building](../04-dockerfile-and-image-building/README.md)
+**← Previous** [Docker Engine and Architecture](../02-docker-engine-and-architecture/README.md) | **Next →** [Dockerfile and Image Building](../04-dockerfile-and-image-building/README.md)
