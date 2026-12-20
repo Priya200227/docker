@@ -182,10 +182,10 @@ The execution diagrams below show how Docker selects the default command and wha
 
 <figure>
   <img src="../assets/diagrams/12-cmd-vs-entrypoint.svg" alt="Docker CMD and ENTRYPOINT combinations, runtime overrides and exec versus shell form" width="100%">
-  <figcaption>CMD supplies defaults. ENTRYPOINT defines the executable. With exec-form ENTRYPOINT and CMD, runtime arguments replace the CMD arguments and are appended to the ENTRYPOINT.</figcaption>
 </figure>
 
-**Remember:** with CMD alone, `docker run IMAGE other-command` replaces the default CMD. With exec-form ENTRYPOINT plus CMD, the runtime command becomes arguments to the ENTRYPOINT. Use `--entrypoint` only when you intentionally need to replace the configured executable.
+> [!NOTE]
+> **Remember:** with CMD alone, `docker run IMAGE other-command` replaces the default CMD. With exec-form ENTRYPOINT plus CMD, the runtime command becomes arguments to the ENTRYPOINT. Use `--entrypoint` only when you intentionally need to replace the configured executable.
 
 Prefer exec form for the main process:
 
@@ -196,6 +196,8 @@ CMD ["python", "app.py"]
 Exec form starts the application directly as the container process and handles OS signals more predictably than a shell wrapper.
 
 ## 8. ADD vs ENTRYPOINT
+
+| ADD | ENTRYPOINT |
 |---|---|
 | `ADD [https://example.com/config.tar.gz] /app/config/` | `ENTRYPOINT ["java", "-jar", "app.jar"]` |
 | Similar to copy command | One of the core executables |
