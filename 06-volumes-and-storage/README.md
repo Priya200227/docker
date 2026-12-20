@@ -23,7 +23,6 @@ Docker provides different mount types so data can exist outside the container's 
 
 <figure>
   <img src="../assets/diagrams/05-container-storage-options.svg" alt="Docker named volume, bind mount and tmpfs storage comparison" width="100%">
-  <figcaption>Choose storage based on whether data must persist and who manages the files.</figcaption>
 </figure>
 
 ## 2. Storage options
