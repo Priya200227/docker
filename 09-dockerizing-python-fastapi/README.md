@@ -1,4 +1,4 @@
-# 09. Dockerizing Python and FastAPI with PostgreSQL
+# Dockerizing Python and FastAPI with PostgreSQL
 
 > [!NOTE]
 >
@@ -276,10 +276,9 @@ docker compose down -v
 - [PostgreSQL official image](https://hub.docker.com/_/postgres)
 - [FastAPI in Containers](https://fastapi.tiangolo.com/deployment/docker/)
 - [Dockerfile best practices](https://docs.docker.com/build/building/best-practices/)
-- Codebasics — Dockerizing a Python/RAG application
-- Ansh Lamba — Dockerizing Python apps and Compose project
+- Codebasics — [Dockerizing a Python/RAG application](../assets/docker-cheatsheet-codebasics.pdf)
+- Ansh Lamba — [Dockerizing Python apps and Compose project](https://youtu.be/nAHx_uSBfTg?si=XXBfZ2xVt3oazKHa)
 
 ---
 
-**← Previous:** [Docker Compose](../08-docker-compose/README.md)  
-**Next →:** [Docker Security and Best Practices](../10-security-and-best-practices/README.md)
+**← Previous** [Docker Compose](../08-docker-compose/README.md) | **Next →** [Docker Security and Best Practices](../10-security-and-best-practices/README.md)
