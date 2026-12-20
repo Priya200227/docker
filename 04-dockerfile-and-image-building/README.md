@@ -36,11 +36,11 @@ Dockerfile + build context
 | `WORKDIR` | Sets working directory | Creates the directory if needed (path in the image where files will be copied and commands will be executed)|
 | `COPY` | Copies files from build context | Preferred for ordinary file copying |
 | `ADD` | Copy plus special features | Can extract local tar archives or fetch URLs; use only when needed |
-| `RUN` | Executes a command during build | Commonly installs packages; filesystem changes are captured in image layers |
+| `RUN` | Executes a command during build (we can have multiple `RUN` commands) | Commonly installs packages; filesystem changes are captured in image layers |
 | `ENV` | Sets environment variables | Values persist as image configuration and are available at runtime |
 | `ARG` | Build-time variable | Not a safe way to pass secrets |
 | `EXPOSE` | Documents the container port | Does **not** publish a host port |
-| `CMD` | Default command/arguments at container start | Easily replaced by arguments to `docker run` |
+| `CMD` | Default command/arguments at container start (but only one `CMD` command) | Easily replaced by arguments to `docker run` |
 | `ENTRYPOINT` | Main executable | `CMD` commonly supplies its default arguments |
 | `USER` | Selects runtime user | Prefer non-root for the application process |
 | `HEALTHCHECK` | Defines a health probe | Tests application health, not just container existence |
