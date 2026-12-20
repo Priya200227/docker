@@ -22,7 +22,6 @@ Typical stack:
 
 <figure>
   <img src="../assets/diagrams/07-docker-compose-architecture.svg" alt="Docker Compose services with shared network, service name DNS and volumes" width="100%">
-  <figcaption>Compose creates a project network and manages the declared services and named volumes.</figcaption>
 </figure>
 
 ## 2. Core Compose vocabulary
