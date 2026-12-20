@@ -82,7 +82,8 @@ Key observations:
   <figcaption>Compose defines the services together. The application reaches the database and cache by service name; the database stores files in a named volume.</figcaption>
 </figure>
 
-**Read the architecture:**
+#### **Read the architecture:**
+
 - The host publishes only the application port for browser/client access.
 - The application container connects to the database at `db:3306` and Redis at `redis:6379`.
 - The named volume is mounted into the database service, not into the application.
