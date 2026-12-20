@@ -172,9 +172,11 @@ docker build --target builder -t my-api:builder .
 
 | CMD | ENTRYPOINT |
 |---|---|
-| Supplies a default command or arguments | Defines the main executable |
+| CMD ["java", "-jar", "app.jar"] | ENTRYPOINT ["java", "-jar", "app.jar"]
+| Provides default command or arguments | Defines the main executable that locks the container into running a specific program |
 | Easily replaced by `docker run IMAGE command` | Remains the executable unless explicitly overridden |
 | Can provide default arguments to ENTRYPOINT | Often paired with CMD for default arguments |
+| Used for flexible defaults | Used when the container must always run a specific program |
 
 The execution diagrams below show how the default command is selected and what changes when arguments are supplied to `docker run`.
 
