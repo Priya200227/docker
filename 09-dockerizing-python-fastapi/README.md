@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** Docker — Python and FastAPI Project
+> **Section:** Docker - Python and FastAPI Project
 >
 > **Purpose:** Apply Dockerfiles, Compose, internal service networking, PostgreSQL healthchecks, environment configuration and persistent database volumes in a practical API stack.
 
@@ -276,8 +276,8 @@ docker compose down -v
 - [PostgreSQL official image](https://hub.docker.com/_/postgres)
 - [FastAPI in Containers](https://fastapi.tiangolo.com/deployment/docker/)
 - [Dockerfile best practices](https://docs.docker.com/build/building/best-practices/)
-- Codebasics — [Dockerizing a Python/RAG application](../assets/docker-cheatsheet-codebasics.pdf)
-- Ansh Lamba — [Dockerizing Python apps and Compose project](https://youtu.be/nAHx_uSBfTg?si=XXBfZ2xVt3oazKHa)
+- Codebasics - [Dockerizing a Python/RAG application](../assets/docker-cheatsheet-codebasics.pdf)
+- Ansh Lamba - [Dockerizing Python apps and Compose project](https://youtu.be/nAHx_uSBfTg?si=XXBfZ2xVt3oazKHa)
 
 ---
 
