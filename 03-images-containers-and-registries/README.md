@@ -64,7 +64,8 @@ docker tag my-api:1.0 username/my-api:1.0
 docker push username/my-api:1.0
 ```
 
-**Important:** if you omit a tag, Docker generally uses `:latest`. The `latest` tag is only a conventional default label; it does not guarantee that the image is the newest version. Pin an intentional version tag (and use digests when exact content identity is required).
+> [!IMPORTANT]
+> If you omit a tag, Docker generally uses `:latest`. The `latest` tag is only a conventional default label; it does not guarantee that the image is the newest version. Pin an intentional version tag (and use digests when exact content identity is required).
 
 ## 5. Registries
 
@@ -129,11 +130,10 @@ docker rmi <image>
 - [What is a container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/)
 - [Docker Hub](https://hub.docker.com/)
 - [Docker image reference](https://docs.docker.com/reference/cli/docker/image/)
-- Codebasics - Docker Cheat Sheet, page 1
+- Codebasics - [Introduction to Docker](../assets/Introduction-to-Docker.pdf)
 - Apna College - Docker Cheat Sheet, page 1
 - Tech With Diego - Docker in 4 Minutes
 
 ---
 
-**← Previous:** [Docker Engine and Architecture](../02-docker-engine-and-architecture/README.md)  
-**Next →:** [Dockerfile and Image Building](../04-dockerfile-and-image-building/README.md)
+**← Previous:** [Docker Engine and Architecture](../02-docker-engine-and-architecture/README.md) | **Next →:** [Dockerfile and Image Building](../04-dockerfile-and-image-building/README.md)
