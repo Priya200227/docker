@@ -30,7 +30,6 @@ A container is a created instance of an image. When it starts, Docker adds a wri
 
 <figure>
   <img src="../assets/diagrams/03-image-container-layers.svg" alt="Read-only Docker image layers and per-container writable layer" width="100%">
-  <figcaption>One image can create multiple containers. Each container gets its own writable layer.</figcaption>
 </figure>
 
 ## 3. Image vs container
