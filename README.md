@@ -2,6 +2,7 @@
 
 A structured Docker learning repository built while studying container fundamentals, Docker Engine architecture, images, containers, Dockerfiles, storage, networking, Docker Compose, security and troubleshooting. The practical path culminates in containerizing a Python/FastAPI application with PostgreSQL.
 
+> [!NOTE]
 > **Learning principle:** understand the system first, practise the commands, then combine the pieces in a multi-container project. These notes are original summaries and diagrams based on the listed courses, your study notes and official Docker documentation.
 
 ## Learning path
