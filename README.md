@@ -37,9 +37,9 @@ Original SVG diagrams are stored in [assets/diagrams](./assets/diagrams/):
 
 ## Recommended study order
 
-1. Read Chapters 01–03 to build the mental model.
-2. Work through Chapters 04–05 while running the commands locally.
-3. Study storage and networking before Compose (Chapters 06–08).
+1. Read Chapters 01-03 to build the mental model.
+2. Work through Chapters 04-05 while running the commands locally.
+3. Study storage and networking before Compose (Chapters 06-08).
 4. Build the FastAPI + PostgreSQL project in Chapter 09.
 5. Apply the security practices in Chapter 10.
 6. Use Chapter 11 as a debugging reference while practising.
