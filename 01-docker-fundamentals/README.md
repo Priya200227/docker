@@ -118,4 +118,4 @@ A registry lets you share/pull images. Volumes preserve data outside a container
 
 ---
 
-**← Previous:** Start of Docker learning path  | **Next →:** [Docker Engine and Architecture](../02-docker-engine-and-architecture/README.md)
+**Next →** [Docker Engine and Architecture](../02-docker-engine-and-architecture/README.md)
