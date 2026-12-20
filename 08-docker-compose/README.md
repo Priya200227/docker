@@ -1,4 +1,4 @@
-# 08. Docker Compose
+# Docker Compose
 
 > [!NOTE]
 >
@@ -179,10 +179,9 @@ Avoid adding file complexity before you understand the single-file service/netwo
 - [Compose networking](https://docs.docker.com/compose/how-tos/networking/)
 - [Control startup order](https://docs.docker.com/compose/how-tos/startup-order/)
 - [Set environment variables](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/)
-- Codebasics — Docker Tutorial, Compose chapter and cheatsheet page 3
-- Ansh Lamba — Docker Tutorial, Compose project
+- Codebasics — [Docker Tutorial, Compose chapter and cheatsheet page 3](docker-cheatsheet-codebasics.pdf)
+- Ansh Lamba — [Docker Tutorial, Compose project](https://youtu.be/nAHx_uSBfTg?si=XXBfZ2xVt3oazKHa)
 
 ---
 
-**← Previous:** [Docker Networking](../07-docker-networking/README.md)  
-**Next →:** [Dockerizing Python and FastAPI with PostgreSQL](../09-dockerizing-python-fastapi/README.md)
+**← Previous:** [Docker Networking](../07-docker-networking/README.md) | **Next →:** [Dockerizing Python and FastAPI with PostgreSQL](../09-dockerizing-python-fastapi/README.md)
