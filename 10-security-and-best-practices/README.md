@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** Docker — Security and Best Practices
+> **Section:** Docker - Security and Best Practices
 >
 > **Purpose:** Apply least privilege, non-root users, secret handling, trusted images, resource limits, healthchecks and controlled network exposure.
 
@@ -153,7 +153,7 @@ Use network boundaries and authentication, not obscurity, as security controls.
 - [Docker build secrets](https://docs.docker.com/build/building/secrets/)
 - [Docker build best practices](https://docs.docker.com/build/building/best-practices/)
 - [Resource constraints](https://docs.docker.com/engine/containers/resource_constraints/)
-- ByteMonk — [Docker in 2026: non-root containers, healthchecks and hardened images](https://youtu.be/aaIw2cXRjEc?si=i8ZhSp7XKtpUbO6r)
+- ByteMonk - [Docker in 2026: non-root containers, healthchecks and hardened images](https://youtu.be/aaIw2cXRjEc?si=i8ZhSp7XKtpUbO6r)
 
 ---
 
