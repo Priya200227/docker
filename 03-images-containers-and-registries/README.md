@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** Docker — Images, Containers and Registries
+> **Section:** Docker - Images, Containers and Registries
 >
 > **Purpose:** Understand image layers, container writable layers, image tags, registries and the image/container lifecycle.
 
@@ -130,9 +130,9 @@ docker rmi <image>
 - [What is a container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/)
 - [Docker Hub](https://hub.docker.com/)
 - [Docker image reference](https://docs.docker.com/reference/cli/docker/image/)
-- Codebasics — Docker Cheat Sheet, page 1
-- Apna College — Docker Cheat Sheet, page 1
-- Tech With Diego — Docker in 4 Minutes
+- Codebasics - Docker Cheat Sheet, page 1
+- Apna College - Docker Cheat Sheet, page 1
+- Tech With Diego - Docker in 4 Minutes
 
 ---
 
