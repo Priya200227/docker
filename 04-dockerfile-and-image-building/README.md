@@ -258,7 +258,7 @@ References: [Build secrets](https://docs.docker.com/build/building/secrets/).
 ## References
 
 - [Dockerfile overview](https://docs.docker.com/build/concepts/dockerfile/)
-- [Dockerfile reference](https://docs.docker.com/reference/dockerfile/)
+- [Dockerfile reference](https://docs.docker.com/learn/content/write-your-first-dockerfile/)
 - [Build context and .dockerignore](https://docs.docker.com/build/concepts/context/)
 - [Build cache](https://docs.docker.com/build/cache/)
 - [Multi-stage builds](https://docs.docker.com/build/building/multi-stage/)
