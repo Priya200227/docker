@@ -1,4 +1,4 @@
-# 03. Images, Containers and Registries
+# Images, Containers and Registries
 
 > [!NOTE]
 >
