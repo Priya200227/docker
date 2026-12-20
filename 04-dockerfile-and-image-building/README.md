@@ -33,7 +33,7 @@ Dockerfile + build context
 | Instruction | Purpose | Important detail |
 |---|---|---|
 | `FROM` | Selects a base image | Start a stage; often pin a version |
-| `WORKDIR` | Sets working directory | Creates the directory if needed |
+| `WORKDIR` | Sets working directory | Creates the directory if needed (path in the image where files will be copied and commands will be executed)|
 | `COPY` | Copies files from build context | Preferred for ordinary file copying |
 | `ADD` | Copy plus special features | Can extract local tar archives or fetch URLs; use only when needed |
 | `RUN` | Executes a command during build | Commonly installs packages; filesystem changes are captured in image layers |
