@@ -178,7 +178,7 @@ docker build --target builder -t my-api:builder .
 | Can provide default arguments to ENTRYPOINT | Often paired with CMD for default arguments |
 | Used for flexible defaults | Used when the container must always run a specific program |
 
-The execution diagrams below show how the default command is selected and what changes when arguments are supplied to `docker run`.
+The execution diagrams below show how Docker selects the default command and what changes when you supply arguments to `docker run`.
 
 <figure>
   <img src="../assets/diagrams/12-cmd-vs-entrypoint.svg" alt="Docker CMD and ENTRYPOINT combinations, runtime overrides and exec versus shell form" width="100%">
@@ -195,7 +195,14 @@ CMD ["python", "app.py"]
 
 Exec form starts the application directly as the container process and handles OS signals more predictably than a shell wrapper.
 
-## 8. Build and inspect
+## 8. ADD vs ENTRYPOINT
+|---|---|
+| `ADD [https://example.com/config.tar.gz] /app/config/` | `ENTRYPOINT ["java", "-jar", "app.jar"]` |
+| Similar to copy command | One of the core executables |
+| Supports URLs & auto-extracts tar files | Command that the container will always run when it starts |
+
+
+## 9. Build and inspect
 
 ```bash
 docker build -t my-api:1.0 .
@@ -207,7 +214,7 @@ docker history my-api:1.0
 
 Use `--no-cache` for a deliberate clean rebuild, not as the default for every build.
 
-## 9. Secrets: do not bake them into images
+## 10. Secrets: do not bake them into images
 
 Avoid putting passwords, API keys or private tokens in:
 
