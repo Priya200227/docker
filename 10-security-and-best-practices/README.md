@@ -156,4 +156,4 @@ Use network boundaries and authentication, not obscurity, as security controls.
 
 ---
 
-**← Previous:** [Dockerizing Python and FastAPI with PostgreSQL](../09-dockerizing-python-fastapi/README.md) | **Next →:** [Docker Troubleshooting and Command Cheatsheet](../11-troubleshooting-and-cheatsheet/README.md)
+**← Previous** [Dockerizing Python and FastAPI with PostgreSQL](../09-dockerizing-python-fastapi/README.md) | **Next →** [Docker Troubleshooting and Command Cheatsheet](../11-troubleshooting-and-cheatsheet/README.md)
