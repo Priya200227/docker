@@ -139,8 +139,8 @@ Understand what each command removes before confirming. In particular, volume cl
 - [Docker build troubleshooting](https://docs.docker.com/build/)
 - Cloud X Berry — [Docker Troubleshooting](https://youtu.be/Xo6EKx78swI)
 - ByteMonk — [Docker in 2026: Dockerfile mistakes and build/runtime security](https://youtu.be/aaIw2cXRjEc?si=iVFgiyIZLtM7TfzS)
-- Codebasics — [Docker Cheat Sheet, pages 1–3](../assets/docker-cheatsheet-codebasics.pdf)
-- Apna College — [Docker Commands Cheat Sheet, pages 1–4](../assets/Docker-CheatSheet-ApnaCollege.pdf)
+- Codebasics — [Docker Cheat Sheet, pages 1-3](../assets/docker-cheatsheet-codebasics.pdf)
+- Apna College — [Docker Commands Cheat Sheet, pages 1-4](../assets/Docker-CheatSheet-ApnaCollege.pdf)
 
 ---
 
