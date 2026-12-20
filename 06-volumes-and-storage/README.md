@@ -1,4 +1,4 @@
-# 06. Volumes and Storage
+# Volumes and Storage
 
 > [!NOTE]
 >
@@ -138,5 +138,4 @@ Compose creates and manages the named volume. Recreating the database container 
 
 ---
 
-**← Previous:** [Docker CLI and Container Lifecycle](../05-docker-cli-and-container-lifecycle/README.md)  
-**Next →:** [Docker Networking](../07-docker-networking/README.md)
+**← Previous:** [Docker CLI and Container Lifecycle](../05-docker-cli-and-container-lifecycle/README.md)  | **Next →:** [Docker Networking](../07-docker-networking/README.md)
