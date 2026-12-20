@@ -2,7 +2,7 @@
 
 > [!NOTE]
 >
-> **Section:** Docker — Docker Compose
+> **Section:** Docker - Docker Compose
 >
 > **Purpose:** Define and run multi-container applications using Compose services, networks, volumes, environment variables, healthchecks and dependency conditions.
 
@@ -179,8 +179,8 @@ Avoid adding file complexity before you understand the single-file service/netwo
 - [Compose networking](https://docs.docker.com/compose/how-tos/networking/)
 - [Control startup order](https://docs.docker.com/compose/how-tos/startup-order/)
 - [Set environment variables](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/)
-- Codebasics — [Docker Tutorial, Compose chapter and cheatsheet page 3](docker-cheatsheet-codebasics.pdf)
-- Ansh Lamba — [Docker Tutorial, Compose project](https://youtu.be/nAHx_uSBfTg?si=XXBfZ2xVt3oazKHa)
+- Codebasics - [Docker Tutorial, Compose chapter and cheatsheet page 3](docker-cheatsheet-codebasics.pdf)
+- Ansh Lamba - [Docker Tutorial, Compose project](https://youtu.be/nAHx_uSBfTg?si=XXBfZ2xVt3oazKHa)
 
 ---
 
