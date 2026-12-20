@@ -21,20 +21,6 @@ A structured Docker learning repository built while studying container fundament
 | [10. Security & Best Practices](./10-security-and-best-practices/README.md) | Non-root users, secrets, image hygiene, limits | Avoid common insecure Docker patterns |
 | [11. Troubleshooting & Command Cheatsheet](./11-troubleshooting-and-cheatsheet/README.md) | Logs, inspect, stats, common failures | Diagnose the layer where a containerized app fails |
 
-## Visual diagrams
-
-Original SVG diagrams are stored in [assets/diagrams](./assets/diagrams/):
-
-- [Container vs virtual machine](./assets/diagrams/01-containers-vs-virtual-machines.svg)
-- [Docker Engine architecture](./assets/diagrams/02-docker-engine-architecture.svg)
-- [Image and container layers](./assets/diagrams/03-image-container-layers.svg)
-- [Dockerfile build and cache flow](./assets/diagrams/04-dockerfile-build-cache.svg)
-- [Container storage choices](./assets/diagrams/05-container-storage-options.svg)
-- [Docker networking flow](./assets/diagrams/06-docker-networking-flow.svg)
-- [Docker Compose architecture](./assets/diagrams/07-docker-compose-architecture.svg)
-- [FastAPI + PostgreSQL project architecture](./assets/diagrams/08-fastapi-postgres-compose.svg)
-- [Docker image and runtime security](./assets/diagrams/09-docker-security-checklist.svg)
-- [Troubleshooting decision flow](./assets/diagrams/10-docker-troubleshooting-flow.svg)
 
 ## Recommended study order
 
@@ -75,7 +61,3 @@ This repository focuses on Docker Engine, Docker Desktop, Docker CLI and Docker 
 - [Docker storage](https://docs.docker.com/engine/storage/)
 - [Docker networking](https://docs.docker.com/engine/network/)
 - [Docker security](https://docs.docker.com/engine/security/)
-
----
-
-**Revision rule:** do not only reread the notes. Recreate the diagrams from memory, run the commands, and explain why each service needs its own container, network and storage.
