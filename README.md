@@ -21,34 +21,6 @@ A structured Docker learning repository built while studying container fundament
 | [10. Security & Best Practices](./10-security-and-best-practices/README.md) | Non-root users, secrets, image hygiene, limits | Avoid common insecure Docker patterns |
 | [11. Troubleshooting & Command Cheatsheet](./11-troubleshooting-and-cheatsheet/README.md) | Logs, inspect, stats, common failures | Diagnose the layer where a containerized app fails |
 
-## Visual diagrams
-
-- [Linux bridge networking under the hood](./assets/diagrams/11-linux-bridge-networking-under-the-hood.svg)
-- [Dockerfile CMD vs ENTRYPOINT](./assets/diagrams/12-cmd-vs-entrypoint.svg)
-
-### Chapter-specific diagrams
-
-- [Linux namespaces vs cgroups](./01-docker-fundamentals/linux-namespaces-vs-cgroups.svg)
-- [Docker CLI → registry → container flow](./02-docker-engine-and-architecture/docker-cli-registry-container-flow.svg)
-- [Build cache invalidation](./04-dockerfile-and-image-building/docker-build-cache-invalidation.svg)
-- [Cache-friendly Dockerfile order](./04-dockerfile-and-image-building/cache-friendly-dockerfile-order.svg)
-- [Container lifecycle](./05-docker-cli-and-container-lifecycle_commands/container-lifecycle.svg)
-- [Docker network drivers](./07-docker-networking/docker-network-drivers.svg)
-- [Compose app + database + cache architecture](./08-docker-compose/docker-compose-app-db-cache-architecture.svg)
-
-## Recommended study order
-
-1. Read Chapters 01-03 to build the mental model.
-2. Work through Chapters 04-05 while running the commands locally.
-3. Study storage and networking before Compose (Chapters 06-08).
-4. Build the FastAPI + PostgreSQL project in Chapter 09.
-5. Apply the security practices in Chapter 10.
-6. Use Chapter 11 as a debugging reference while practising.
-
-## Scope
-
-This repository focuses on Docker Engine, Docker Desktop, Docker CLI and Docker Compose for local development and learning. Kubernetes, Docker Swarm, advanced orchestration, cloud deployment and CI/CD are deliberately outside the beginner path and can be studied later.
-
 ## Learning sources
 
 ### Videos used as learning references
