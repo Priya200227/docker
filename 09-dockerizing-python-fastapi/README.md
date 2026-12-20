@@ -171,9 +171,11 @@ volumes:
   postgres_data:
 ```
 
-**Why does the API use `db` instead of `localhost`?** Compose registers services in its project network using their service names. `localhost` inside the API container refers to the API container itself.
+## **Why does the API use `db` instead of `localhost`?** 
+Compose registers services in its project network using their service names. `localhost` inside the API container refers to the API container itself.
 
-**Why does the database have a healthcheck?** `depends_on` with `service_healthy` lets Compose wait for PostgreSQL to pass its readiness check before creating the API service. The API healthcheck calls `/db-health`, so it tests both the API process and its PostgreSQL connectivity. `/health` is a lightweight process-only endpoint. The API should still tolerate connection loss and retry as appropriate.
+## **Why does the database have a healthcheck?** 
+`depends_on` with `service_healthy` lets Compose wait for PostgreSQL to pass its readiness check before creating the API service. The API healthcheck calls `/db-health`, so it tests both the API process and its PostgreSQL connectivity. `/health` is a lightweight process-only endpoint. The API should still tolerate connection loss and retry as appropriate.
 
 ## 7. Local environment template: .env.example
 
