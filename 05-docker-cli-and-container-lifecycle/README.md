@@ -138,7 +138,7 @@ Inspect what you are deleting before confirming. Never run broad prune commands 
 
 - [Docker CLI reference](https://docs.docker.com/reference/cli/docker/)
 - Codebasics — Docker Cheat Sheet, page 1
-- Apna College — Docker Commands Cheat Sheet, pages 1–4
+- Apna College — Docker Commands Cheat Sheet, pages 1-4
 - Cloud X Berry — Docker troubleshooting video
 
 ---
