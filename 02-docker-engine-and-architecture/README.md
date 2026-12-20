@@ -48,7 +48,7 @@ At a high level:
 
 <figure>
   <img src="./docker-cli-registry-container-flow.svg" alt="Docker CLI sends a run request to the daemon, which checks local images, pulls from a registry if needed, then creates a container and writable layer" width="100%">
-  <figcaption>The registry stores and distributes images. The Docker daemon manages local images, containers, networking and storage.</figcaption>
+  
 </figure>
 
 **Trace the flow:** the CLI sends the request to the daemon; the daemon checks the local image store; if the image is missing, it pulls the image from a registry; then it creates and starts a container with its own writable layer.
