@@ -1,4 +1,4 @@
-# 10. Docker Security and Best Practices
+# Docker Security and Best Practices
 
 > [!NOTE]
 >
@@ -153,9 +153,8 @@ Use network boundaries and authentication, not obscurity, as security controls.
 - [Docker build secrets](https://docs.docker.com/build/building/secrets/)
 - [Docker build best practices](https://docs.docker.com/build/building/best-practices/)
 - [Resource constraints](https://docs.docker.com/engine/containers/resource_constraints/)
-- ByteMonk — Docker in 2026: non-root containers, healthchecks and hardened images
+- ByteMonk — [Docker in 2026: non-root containers, healthchecks and hardened images](https://youtu.be/aaIw2cXRjEc?si=i8ZhSp7XKtpUbO6r)
 
 ---
 
-**← Previous:** [Dockerizing Python and FastAPI with PostgreSQL](../09-dockerizing-python-fastapi/README.md)  
-**Next →:** [Docker Troubleshooting and Command Cheatsheet](../11-troubleshooting-and-cheatsheet/README.md)
+**← Previous:** [Dockerizing Python and FastAPI with PostgreSQL](../09-dockerizing-python-fastapi/README.md) | **Next →:** [Docker Troubleshooting and Command Cheatsheet](../11-troubleshooting-and-cheatsheet/README.md)
