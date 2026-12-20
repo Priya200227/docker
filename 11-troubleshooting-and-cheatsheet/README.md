@@ -144,4 +144,4 @@ Understand what each command removes before confirming. In particular, volume cl
 
 ---
 
-**← Previous** [Docker Security and Best Practices](../10-security-and-best-practices/README.md) | **Next →** End of the current Docker learning path
+**← Previous** [Docker Security and Best Practices](../10-security-and-best-practices/README.md)
