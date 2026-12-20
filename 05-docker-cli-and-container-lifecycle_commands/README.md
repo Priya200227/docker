@@ -86,6 +86,8 @@ A container that exits is not automatically deleted unless it was started with `
 - `docker stop`: asks the main process to stop (with a grace period, then a kill if needed).
 - `docker rm`: removes a stopped container. `docker rm -f` can force-remove a running container.
 
+**Shortcut:** `docker run IMAGE` creates a new container and starts it in one command. Use `docker start CONTAINER` when the container already exists (for example, after it was stopped).
+
 ## 5. Debug and inspect
 
 ```bash
