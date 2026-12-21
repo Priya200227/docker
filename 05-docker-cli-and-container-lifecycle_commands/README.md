@@ -61,6 +61,7 @@ docker run -it python:3.12-slim python
 | Flag | Meaning |
 |---|---|
 | `-d` | Detached mode: run in the background. |
+| `-dp` | Combined shorthand for `-d -p`: run in the background and publish a port. It is not a separate Docker feature. |
 | `-it` | Interactive input plus a terminal. |
 | `--name` | Assigns a readable container name. |
 | `-p HOST:CONTAINER` | Publishes a container port on the host. |
@@ -96,6 +97,59 @@ docker exec -it web sh
 
 `docker exec` runs another command inside an already running container. In this example, `sh` opens a shell. The container must be running for `exec` to work.
 
+If the image includes Bash, you can use `bash` instead:
+
+```bash
+docker exec -it CONTAINER_NAME bash
+```
+
+Many small Alpine-based images do not include Bash, so start with `sh`. To leave the shell, type `exit` or press Ctrl+D. This exits the shell session; it does not normally stop the container.
+
+To open a database client directly (when that client is installed in the container):
+
+```bash
+# MySQL
+docker exec -it mysql-db mysql -u root -p
+
+# PostgreSQL
+docker exec -it postgres-db psql -U postgres
+```
+
+For a Compose service, use `docker compose exec SERVICE_NAME sh` from the folder containing `compose.yaml`.
+
+
+## 6. Cleaning up unused resources: prune
+
+Prune commands remove Docker objects that are not currently being used. They can free disk space, but they can also remove resources you may still want.
+
+| Command | What it removes |
+|---|---|
+| `docker container prune` | All stopped containers. |
+| `docker image prune` | Dangling images by default. |
+| `docker image prune -a` | All images not referenced by any container, not just dangling images. |
+| `docker network prune` | Custom networks not used by any container. |
+| `docker volume prune` | Unused anonymous local volumes by default. |
+| `docker volume prune -a` | All unused local volumes, including named volumes. |
+| `docker system prune` | Stopped containers, unused networks, dangling images and unused build cache. |
+| `docker system prune -a` | Also removes all unused images, not only dangling images. |
+
+**Important volume warning:**
+
+- `docker system prune` does not remove volumes by default.
+- `docker system prune --volumes` also removes unused anonymous volumes; it does not remove named volumes.
+- `docker volume prune -a` removes unused named as well as anonymous volumes.
+- An unused volume may still contain data you care about.
+
+Inspect first:
+
+```bash
+docker ps -a
+docker images
+docker network ls
+docker volume ls
+```
+
+Prune commands normally ask for confirmation. Avoid adding `-f` / `--force` while learning because it skips the confirmation prompt.
 
 ## Quick self-check
 
