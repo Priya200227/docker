@@ -2,7 +2,7 @@
 
 A focused beginner learning path for Docker: understand containers, build images, run containers, manage storage and networking, use Docker Compose, and package a small Python/FastAPI application with PostgreSQL.
 
-The notes are based on your course study, the Docker topic checklist and official documentation. The goal is to understand the useful concepts and commands without turning this repository into an advanced production or orchestration manual.
+The notes are based on my course study, the Docker topic checklist, and official documentation. The goal is to understand the useful concepts and commands without turning this repository into an advanced production or orchestration manual.
 
 ## Learning path
 
