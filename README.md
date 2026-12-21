@@ -20,26 +20,6 @@ The notes are based on my course study, the Docker topic checklist, and official
 | [10. Docker Security Basics](./10-security-and-best-practices/README.md) | Trusted image, non-root user, runtime secrets | Avoid common beginner security mistakes |
 | [11. Docker Troubleshooting Basics](./11-troubleshooting-and-cheatsheet/README.md) | Status, logs, inspect, networking and storage checks | Find common problems without destructive cleanup |
 
-## Visual revision diagrams
-
-- [Docker Engine architecture](./assets/diagrams/02-docker-engine-architecture.svg)
-- [Image layers and container writable layers](./assets/diagrams/03-image-container-layers.svg)
-- [Dockerfile build order and layer cache](./assets/diagrams/04-dockerfile-build-cache.svg)
-- [Container storage options](./assets/diagrams/05-container-storage-options.svg)
-- [Container lifecycle](./05-docker-cli-and-container-lifecycle_commands/container-lifecycle.svg)
-- [Docker Hub image publishing workflow](./03-images-containers-and-registries/publish-image-to-docker-hub.svg)
-- [Named volume create, mount and reuse workflow](./06-docker-storage/named-volume-workflow.svg)
-- [Docker network drivers](./07-docker-networking/docker-network-drivers.svg)
-- [User-defined bridge network workflow](./07-docker-networking/network-creation-workflow.svg)
-- [Port publishing](./07-docker-networking/docker-port-publishing.svg)
-- [Docker Compose project / stack workflow](./08-docker-compose/compose-stack-workflow.svg)
-- [FastAPI + PostgreSQL architecture](./assets/diagrams/08-fastapi-postgres-compose.svg)
-- [Docker security basics](./assets/diagrams/09-docker-security-checklist.svg)
-- [Docker troubleshooting basics](./assets/diagrams/10-docker-troubleshooting-flow.svg)
-- [Linux bridge networking under the hood](./assets/diagrams/11-linux-bridge-networking-under-the-hood.svg)
-- [CMD vs ENTRYPOINT](./assets/diagrams/12-cmd-vs-entrypoint.svg)
-
-
 ## Learning sources
 
 ### Courses and videos
