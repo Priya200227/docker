@@ -90,7 +90,7 @@
 <text x="2269" y="506" class="body">• docker exec -it NAME sh: shell inside a running container.</text>
 <text x="2269" y="537" class="body">• docker stop / start / restart / rm: lifecycle controls.</text>
 <text x="2269" y="568" class="code"> docker exec -it CONTAINER_NAME sh</text>
-<text x="2269" y="599" class="body">• sh is common in slim images; bash may not be installed.</text>
+<text x="2269" y="599" class="body">• docker system prune removes unused objects; inspect first.</text>
 </g>
 
 <g filter="url(#shadow)">
@@ -107,7 +107,7 @@
 <text x="89" y="1150" class="code"> docker run -v pg-data:/var/lib/postgresql/data IMAGE</text>
 <text x="89" y="1181" class="body">• Remove container → volume remains → mount same volume in new container.</text>
 <text x="89" y="1212" class="body">• docker volume ls / inspect / rm: list, inspect, delete volumes.</text>
-<text x="89" y="1243" class="body">• docker volume prune: unused anonymous; -a includes named volumes.</text>
+<text x="89" y="1243" class="body">• docker volume prune (anonymous); docker volume prune -a (named too).</text>
 <text x="89" y="1274" class="body">• Compose down -v removes project volumes too — data loss risk.</text>
 </g>
 
