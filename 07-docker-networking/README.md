@@ -66,7 +66,9 @@ Open `http://localhost:8080` in your browser.
 
 <figure><img src="./docker-port-publishing.svg" alt="Host port 8080 is published and forwarded to port 80 inside the Nginx container" width="100%"></figure>
 
-**Remember:** Dockerfile `EXPOSE 80` documents the intended container port. It does not publish a host port. The `-p` option (or Compose `ports`) publishes the port.
+> [!IMPORTANT]
+>
+> Dockerfile `EXPOSE 80` documents the intended container port. It does not publish a host port. The `-p` option (or Compose `ports`) publishes the port.
 
 ## 5. localhost inside a container
 
