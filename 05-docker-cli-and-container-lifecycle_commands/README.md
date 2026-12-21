@@ -96,13 +96,6 @@ docker exec -it web sh
 
 `docker exec` runs another command inside an already running container. In this example, `sh` opens a shell. The container must be running for `exec` to work.
 
-## 6. Other command topics
-
-- Image download and upload: [Chapter 03 - Images and Registries](../03-images-containers-and-registries/README.md)
-- Building images: [Chapter 04 - Dockerfile and Image Building](../04-dockerfile-and-image-building/README.md)
-- Volumes: [Chapter 06 - Docker Storage](../06-docker-storage/README.md)
-- Networks and port publishing: [Chapter 07 - Docker Networking](../07-docker-networking/README.md)
-- Multi-container commands: [Chapter 08 - Docker Compose](../08-docker-compose/README.md)
 
 ## Quick self-check
 
