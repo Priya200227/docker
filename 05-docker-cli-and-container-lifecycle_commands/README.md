@@ -4,37 +4,43 @@
 >
 > **Section:** Docker - CLI and Container Lifecycle
 >
-> **Purpose:** Practise everyday Docker commands to build, pull, run, inspect, debug, stop and remove images and containers safely.
+> **Purpose:** Learn the everyday Docker commands for checking Docker, running containers, viewing logs, opening a shell, stopping containers and removing them safely.
 
 [← Back to Docker Repository](../README.md)
 
-This chapter is the practical command reference. Run each command with a small disposable image before using it on an application or database.
+This is the main command reference. Other chapters explain commands related to their own topic.
 
 ## 1. Check Docker
 
 ```bash
 docker version
 docker info
-docker context ls
 ```
 
-If the client cannot reach the Engine, start Docker Desktop/Engine and confirm the active context.
+- `docker version` shows the client and server versions.
+- `docker info` shows details about the Docker Engine.
 
-## 2. Images
+If the CLI cannot reach the daemon, make sure Docker Desktop or the Docker Engine service is running.
 
-```bash
-docker pull nginx:alpine             # Download an image
-docker images                        # List local images
-docker image inspect nginx:alpine    # Inspect image metadata
-docker history nginx:alpine          # View image history/layers
-docker build -t my-api:1.0 .         # Build an image
-docker tag my-api:1.0 user/my-api:1.0
-docker login
-docker push user/my-api:1.0
-docker rmi my-api:1.0                # Remove local image reference
-```
+## 2. The most-used commands
 
-## 3. Create and run containers
+| Command | What it does |
+|---|---|
+| `docker images` | Lists images stored locally. |
+| `docker ps` | Lists containers that are currently running. |
+| `docker ps -a` | Lists all containers, including stopped ones. |
+| `docker logs NAME` | Shows output produced by a container. |
+| `docker logs -f NAME` | Follows new log output as it appears. |
+| `docker inspect NAME` | Shows detailed container configuration and state. |
+| `docker exec -it NAME sh` | Opens a shell inside a running container. Use `sh` unless you know `bash` is installed. |
+| `docker stop NAME` | Stops a running container gracefully. |
+| `docker start NAME` | Starts an existing stopped container. |
+| `docker restart NAME` | Stops and starts an existing container. |
+| `docker rm NAME` | Removes a stopped container. |
+
+Replace `NAME` with the actual container name or ID.
+
+## 3. Run a container
 
 ```bash
 docker run --name web nginx:alpine
@@ -43,119 +49,75 @@ docker run --rm hello-world
 docker run -it python:3.12-slim python
 ```
 
+| Example | Explanation |
+|---|---|
+| `docker run --name web nginx:alpine` | Creates and starts a container named `web` using the Nginx Alpine image. |
+| `docker run -d --name web -p 8080:80 nginx:alpine` | Starts it in detached mode and maps host port `8080` to container port `80`. |
+| `docker run --rm hello-world` | Runs the test image and automatically removes the container after it exits. |
+| `docker run -it python:3.12-slim python` | Starts an interactive Python prompt. `-i` keeps input open and `-t` allocates a terminal. |
+
+### Common flags
+
 | Flag | Meaning |
 |---|---|
-| `-d` | Detached/background mode |
-| `-it` | Interactive terminal |
-| `--name` | Set a readable container name |
-| `-p HOST:CONTAINER` | Publish a container port on the host |
-| `-e KEY=value` | Set an environment variable |
-| `--env-file .env` | Load runtime environment variables |
-| `-v volume:/path` | Mount a volume or bind path |
-| `--rm` | Remove the container automatically after it exits |
-| `--network name` | Attach to a network |
-| `--memory 512m` | Set a memory limit |
-| `--cpus 1.5` | Limit CPU use |
+| `-d` | Detached mode: run in the background. |
+| `-it` | Interactive input plus a terminal. |
+| `--name` | Assigns a readable container name. |
+| `-p HOST:CONTAINER` | Publishes a container port on the host. |
+| `--rm` | Automatically removes the container after it exits. |
+| `-e KEY=value` | Sets an environment variable inside the container. |
+| `--env-file .env` | Loads environment variables from a file. |
 
-## 4. List and manage containers
+## 4. Container lifecycle
 
 ```bash
-docker ps                    # Running containers
-docker ps -a                 # Running and stopped containers
-docker start web
-docker stop web
-docker restart web
-docker pause web
-docker unpause web
-docker rm web                # Remove a stopped container
-docker rm -f web             # Force-remove a running/stopped container
+docker create --name demo nginx:alpine
+docker start demo
+docker stop demo
+docker rm demo
 ```
 
-A container that exits is not automatically deleted unless it was started with `--rm`.
+| Command | Explanation |
+|---|---|
+| `docker create` | Creates a container but does not start its process. |
+| `docker start` | Starts a container that already exists. |
+| `docker stop` | Stops the running process; the container still exists. |
+| `docker rm` | Deletes the stopped container and its writable layer. |
 
-<figure>
-  <img src="./container-lifecycle.svg" alt="Docker container lifecycle showing image to created, running, paused, stopped and removed states" width="100%">
-  <figcaption>Stopping a container does not delete it. Removing a container deletes its writable layer; named volumes are managed separately.</figcaption>
-</figure>
+`docker run` is the shortcut that creates a new container and starts it in one command.
 
-### Lifecycle states to remember
+<figure><img src="./container-lifecycle.svg" alt="Simple container lifecycle: image, created, running, stopped and removed" width="100%"><figcaption>A stopped container still exists. Removing it deletes its writable layer. Images and named volumes are separate resources.</figcaption></figure>
 
-- `docker create`: creates the container but does not start its main process.
-- `docker start`: starts a created or stopped container.
-- `docker pause` / `docker unpause`: freeze and resume the container's processes.
-- `docker stop`: asks the main process to stop (with a grace period, then a kill if needed).
-- `docker rm`: removes a stopped container. `docker rm -f` can force-remove a running container.
-
-**Shortcut:** `docker run IMAGE` creates a new container and starts it in one command. Use `docker start CONTAINER` when the container already exists (for example, after it was stopped).
-
-## 5. Debug and inspect
+## 5. Open a shell in a running container
 
 ```bash
-docker logs web
-docker logs -f --tail 100 web
 docker exec -it web sh
-docker inspect web
-docker stats
-docker top web
-docker cp web:/etc/nginx/nginx.conf ./nginx.conf
 ```
 
-- `logs`: stdout/stderr emitted by the container process.
-- `exec`: run a command inside a running container.
-- `inspect`: detailed configuration and state in JSON.
-- `stats`: live CPU, memory, network and block I/O information.
-- `cp`: copy files to/from a container.
+`docker exec` runs another command inside an already running container. In this example, `sh` opens a shell. The container must be running for `exec` to work.
 
-## 6. Networks and volumes
+## 6. Other command topics
 
-```bash
-docker network ls
-docker network create app-net
-docker network inspect app-net
-docker network rm app-net
-
-docker volume ls
-docker volume create pg-data
-docker volume inspect pg-data
-docker volume rm pg-data
-```
-
-Do not remove an important volume just because you are cleaning up containers.
-
-## 7. Disk cleanup (destructive commands)
-
-```bash
-docker system df
-docker container prune
-docker image prune
-docker image prune -a
-docker builder prune
-docker volume prune
-docker system prune
-```
-
-- `prune` removes unused resources.
-- `docker image prune -a` can remove images not used by containers.
-- `docker volume prune` can delete persistent application/database data from unused volumes.
-- `docker system prune` removes several categories of unused resources.
-
-Inspect what you are deleting before confirming. Never run broad prune commands against data you need.
+- Image download and upload: [Chapter 03 - Images and Registries](../03-images-containers-and-registries/README.md)
+- Building images: [Chapter 04 - Dockerfile and Image Building](../04-dockerfile-and-image-building/README.md)
+- Volumes: [Chapter 06 - Docker Storage](../06-docker-storage/README.md)
+- Networks and port publishing: [Chapter 07 - Docker Networking](../07-docker-networking/README.md)
+- Multi-container commands: [Chapter 08 - Docker Compose](../08-docker-compose/README.md)
 
 ## Quick self-check
 
-1. Why does `docker ps` not show an exited container?
-2. What is the difference between `docker stop` and `docker rm`?
-3. When does `docker exec` work?
-4. Which command shows container logs?
-5. Which prune command can destroy persisted database data?
+1. What is the difference between `docker ps` and `docker ps -a`?
+2. What does `-d` do?
+3. Why does `docker exec` require a running container?
+4. What is the difference between `docker stop` and `docker rm`?
+5. What does `-p 8080:80` mean?
 
 ## References
 
 - [Docker CLI reference](https://docs.docker.com/reference/cli/docker/)
-- Codebasics - [Docker Cheat Sheet, page 1](../assets/docker-cheatsheet-codebasics.pdf)
-- Apna College - [Docker Commands Cheat Sheet, pages 1-4](../assets/Docker-CheatSheet-ApnaCollege.pdf)
-- Cloud X Berry - [Docker troubleshooting video](https://youtu.be/Xo6EKx78swI?si=2TpnLPFn6h4ViyNh)
+- Apna College - [Docker Tutorial for Beginners - Complete One Shot](https://youtu.be/exmSJpJvIPs)
+- Ansh Lamba - [Docker Tutorial (Data Domain Edition)](https://youtu.be/nAHx_uSBfTg)
 
 ---
 
-**← Previous** [Dockerfile and Image Building](../04-dockerfile-and-image-building/README.md) | **Next →** [Volumes and Storage](../06-volumes-and-storage/README.md)
+**← Previous** [Dockerfile and Image Building](../04-dockerfile-and-image-building/README.md) | **Next →** [Docker Storage](../06-docker-storage/README.md)

@@ -2,55 +2,47 @@
 
 > [!NOTE]
 >
-> **Section:** Docker - Dockerfiles and Image Building
+> **Section:** Docker - Dockerfile and Image Building
 >
-> **Purpose:** Learn Dockerfile instructions, build context, .dockerignore, layer caching, multi-stage builds and safe image construction.
+> **Purpose:** Write a basic Dockerfile, understand the most useful instructions, use the build context correctly and make rebuilds faster with layer caching.
 
 [← Back to Docker Repository](../README.md)
 
 ## 1. What is a Dockerfile?
 
-A Dockerfile is a text file containing instructions for building an image. Docker reads the instructions and uses the build context to produce an image.
+A Dockerfile is a text file containing instructions Docker follows to build an image.
 
 ```text
 Dockerfile + build context
           |
-       docker build
+      docker build
           |
-       Docker image
+       Image
           |
-       docker run
+      docker run
           |
-       Container
+      Container
 ```
 
-<figure>
-  <img src="../assets/diagrams/04-dockerfile-build-cache.svg" alt="Dockerfile instructions, image layers, cache and multi-stage build workflow" width="100%">
-</figure>
+<figure><img src="../assets/diagrams/04-dockerfile-build-cache.svg" alt="Dockerfile instructions create image layers; dependency layers can be cached when application code changes" width="100%"></figure>
 
-## 2. Common Dockerfile instructions
+## 2. Useful Dockerfile instructions
 
-| Instruction | Purpose | Important detail |
-|---|---|---|
-| `FROM` | Selects a base image | Start a stage; often pin a version |
-| `WORKDIR` | Sets working directory | Creates the directory if needed (path in the image where files will be copied and commands will be executed)|
-| `COPY` | Copies files from build context | Preferred for ordinary file copying |
-| `ADD` | Copy plus special features | Can extract local tar archives or fetch URLs; use only when needed |
-| `RUN` | Executes a command during build (we can have multiple `RUN` commands) | Commonly installs packages; filesystem changes are captured in image layers |
-| `ENV` | Sets environment variables | Values persist as image configuration and are available at runtime |
-| `ARG` | Build-time variable | Not a safe way to pass secrets |
-| `EXPOSE` | Documents the container port | Does **not** publish a host port |
-| `CMD` | Default command/arguments at container start (but only one `CMD` command) | Easily replaced by arguments to `docker run` |
-| `ENTRYPOINT` | Main executable | `CMD` commonly supplies its default arguments |
-| `USER` | Selects runtime user | Prefer non-root for the application process |
-| `HEALTHCHECK` | Defines a health probe | Tests application health, not just container existence |
-| `VOLUME` | Declares a mount point | Does not itself define a named volume in Compose |
-
-Not every instruction creates a filesystem layer. Instructions that change the filesystem, such as `RUN`, `COPY` and `ADD`, create filesystem changes; metadata/configuration instructions can change image configuration without adding a filesystem layer.
+| Instruction | Simple meaning |
+|---|---|
+| `FROM` | Selects the base image the new image starts from. |
+| `WORKDIR` | Sets the working directory inside the image/container. |
+| `COPY` | Copies files from the build context into the image. |
+| `RUN` | Runs a command while the image is being built, for example installing packages. |
+| `ENV` | Sets an environment variable available in the container. |
+| `EXPOSE` | Documents the port the application listens on. It does **not** publish that port on the host. |
+| `CMD` | Sets the default command that runs when a container starts. |
+| `ENTRYPOINT` | Sets the main executable for the container. Often paired with `CMD` for default arguments. |
+| `ADD` | Copies files and has extra behaviour such as extracting local tar archives. Use `COPY` for normal copying. |
 
 ## 3. A basic Python API Dockerfile
 
-Assume the project contains:
+Assume this project structure:
 
 ```text
 project/
@@ -64,16 +56,18 @@ project/
 ```dockerfile
 FROM python:3.12-slim
 
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
-# Install dependencies separately so the layer can be reused.
+# Copy the dependency list first.
 COPY requirements.txt .
+
+# Install packages while building the image.
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy application code after dependencies.
+# Copy the application source after dependencies.
 COPY app ./app
 
 EXPOSE 8000
@@ -81,19 +75,36 @@ EXPOSE 8000
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-For a real application, pin and lock dependencies, run as a non-root user and configure secrets at runtime. Those practices are covered in Chapter 10.
+### Read the Dockerfile
 
-## 4. Build context and .dockerignore
+- `FROM python:3.12-slim` starts from a Python 3.12 base image.
+- `ENV` sets container environment variables. Here they prevent extra bytecode files and make Python logs appear immediately.
+- `WORKDIR /app` sets `/app` as the working directory for later instructions.
+- `COPY requirements.txt .` copies the dependency list into that directory.
+- `RUN pip install ...` installs dependencies during the image build.
+- `COPY app ./app` copies the application code into the image.
+- `EXPOSE 8000` documents the application's container port. It does not make the port reachable from the host by itself.
+- `CMD [...]` starts Uvicorn when the container runs. This JSON-array style is called exec form.
 
-The **build context** is the set of files the builder can access. In:
+**Important distinction:** `RUN` executes during image building. `CMD` executes when a container starts.
+
+## 4. Build the image
+
+Run this command from the folder that contains the Dockerfile:
 
 ```bash
 docker build -t my-api:1.0 .
 ```
 
-the final `.` means the current directory is the context.
+- `docker build` tells Docker to build an image.
+- `-t my-api:1.0` names the image and gives it the tag `1.0`.
+- `.` means the current folder is the build context.
 
-A `.dockerignore` file excludes files from that context:
+## 5. Build context and .dockerignore
+
+The build context is the set of files Docker can access during the build. The `.` in the build command selects the current folder as that context.
+
+A `.dockerignore` file excludes unnecessary files from the context:
 
 ```text
 .git
@@ -101,7 +112,6 @@ A `.dockerignore` file excludes files from that context:
 venv
 __pycache__
 .pytest_cache
-.mypy_cache
 .env
 .env.*
 !.env.example
@@ -110,161 +120,79 @@ dist
 build
 ```
 
-Why it matters:
+This avoids sending local virtual environments, caches and real environment files to the builder. A file excluded from the context cannot be copied with `COPY`.
 
-- Smaller context and faster builds.
-- Avoid copying local virtual environments and caches.
-- Reduce the chance of accidentally including local secrets.
-- A file excluded from the build context cannot be copied by `COPY`.
+## 6. Layer caching: put stable files first
 
-## 5. Layer caching: put stable inputs first
+Docker can reuse a build step when the instruction and its inputs have not changed.
 
-Docker can reuse cached build steps when their inputs and instructions have not changed.
-
-Poor order:
+**Less efficient order:**
 
 ```dockerfile
 COPY . .
 RUN pip install --no-cache-dir -r requirements.txt
 ```
 
-A change to application code invalidates the broad `COPY` and may force dependency installation to run again.
+A small change to application code changes the broad copy step, so Docker may need to run dependency installation again.
 
-Better order:
+**Better order:**
 
 ```dockerfile
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY . .
-```
-
-Now an ordinary application-code change can reuse the dependency-installation layer as long as `requirements.txt` is unchanged.
-
-Cache invalidation is more nuanced than line numbers alone: the builder considers the instruction and relevant input contents. If a step cannot reuse its cache, subsequent steps are evaluated again; preceding valid cache entries can still be reused.
-
-<figure>
-  <img src="./docker-build-cache-invalidation.svg" alt="Docker build cache diagram showing which layers can be reused when application code or requirements.txt changes" width="100%">
-  <figcaption>Changing application code can leave earlier dependency layers cached. Changing requirements.txt invalidates the dependency-installation step and later steps.</figcaption>
-</figure>
-
-<figure>
-  <img src="./cache-friendly-dockerfile-order.svg" alt="Side-by-side naive and cache-friendly Dockerfile order, showing dependency installation before application source copy" width="100%">
-  <figcaption>Copy dependency manifests and install packages before copying frequently changing application source.</figcaption>
-</figure>
-
-### Why this order matters
-
-- If only application source changes, Docker can usually reuse the base and dependency-installation cache.
-- If `requirements.txt` changes, the dependency-installation step must run again.
-- Keep the dependency manifest separate from frequently changed source files.
-- Use `.dockerignore` so irrelevant local files do not unnecessarily change the build context.
-
-## 6. Multi-stage builds
-
-Multi-stage builds use multiple `FROM` instructions. Build/test tools can be kept in an earlier stage, while only the required output is copied into the final runtime stage.
-
-```dockerfile
-FROM python:3.12-slim AS builder
-WORKDIR /build
-COPY requirements.txt .
-RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
-
-FROM python:3.12-slim AS runtime
-WORKDIR /app
-COPY --from=builder /wheels /wheels
-RUN pip install --no-cache-dir /wheels/*
 COPY app ./app
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 ```
 
-This example separates wheel-building from runtime, though a production image may need additional OS libraries depending on the Python packages used.
+Now an application-code change can usually reuse the dependency-installation step, as long as `requirements.txt` is unchanged.
 
-Build only a named stage:
-
-```bash
-docker build --target builder -t my-api:builder .
-```
+If `requirements.txt` changes, Docker must run the installation step again. Later steps are then rebuilt as needed.
 
 ## 7. CMD vs ENTRYPOINT
 
 | CMD | ENTRYPOINT |
 |---|---|
-| `CMD ["java", "-jar", "app.jar"]`| `ENTRYPOINT ["java", "-jar", "app.jar"] ` |
-| Provides default command or arguments | Defines the main executable that locks the container into running a specific program |
-| Easily replaced by `docker run IMAGE command` | Remains the executable unless explicitly overridden |
-| Can provide default arguments to ENTRYPOINT | Often paired with CMD for default arguments |
-| Used for flexible defaults | Used when the container must always run a specific program |
+| Provides the default command or default arguments. | Defines the executable to run. |
+| Runtime arguments can replace the default CMD. | Remains the executable unless explicitly overridden. |
+| Can supply default arguments to ENTRYPOINT. | Often paired with CMD. |
 
-The execution diagrams below show how Docker selects the default command and what changes when you supply arguments to `docker run`.
-
-<figure>
-  <img src="../assets/diagrams/12-cmd-vs-entrypoint.svg" alt="Docker CMD and ENTRYPOINT combinations, runtime overrides and exec versus shell form" width="100%">
-</figure>
-
-> [!NOTE]
-> **Remember:** with CMD alone, `docker run IMAGE other-command` replaces the default CMD. With exec-form ENTRYPOINT plus CMD, the runtime command becomes arguments to the ENTRYPOINT. Use `--entrypoint` only when you intentionally need to replace the configured executable.
-
-Prefer exec form for the main process:
+Example:
 
 ```dockerfile
-CMD ["python", "app.py"]
+ENTRYPOINT ["python"]
+CMD ["app.py"]
 ```
 
-Exec form starts the application directly as the container process and handles OS signals more predictably than a shell wrapper.
+By default, this runs `python app.py`. If you run the image with `worker.py` as the runtime argument, it runs `python worker.py`.
+
+Use exec form (the JSON-array form) for the main process so it receives operating-system signals directly.
+
+See the [CMD vs ENTRYPOINT diagram](../assets/diagrams/12-cmd-vs-entrypoint.svg).
 
 ## 8. ADD vs COPY
 
-| ADD | COPY |
+| COPY | ADD |
 |---|---|
-| `ADD archive.tar.gz /app/` | `COPY app/ /app/` |
-| Supports automatic extraction of local tar archives and additional source features | Copies files/directories from the build context |
-| Use only when its extra behaviour is needed | Preferred for ordinary file and directory copying |
+| Copies files and folders from the build context. | Copies files and has additional behaviour. |
+| Best choice for ordinary application files. | Can automatically extract local tar archives. |
 
-
-## 9. Build and inspect
-
-```bash
-docker build -t my-api:1.0 .
-docker build --no-cache -t my-api:debug .
-docker build --progress=plain -t my-api:debug .
-docker image inspect my-api:1.0
-docker history my-api:1.0
-```
-
-Use `--no-cache` for a deliberate clean rebuild, not as the default for every build.
-
-## 10. Secrets: do not bake them into images
-
-Avoid putting passwords, API keys or private tokens in:
-
-- `COPY .env ...`
-- Dockerfile `ENV SECRET=...`
-- Dockerfile `ARG SECRET=...`
-- hard-coded application source.
-
-Use runtime configuration/secrets for the running app. For credentials needed only during image build, use BuildKit secret mounts.
-
-References: [Build secrets](https://docs.docker.com/build/building/secrets/).
+For normal project files, prefer `COPY` because its behaviour is simpler and more predictable.
 
 ## Quick self-check
 
-1. What is the build context?
-2. What does `EXPOSE` do, and what does it not do?
-3. Why copy requirements before application code?
-4. What is the difference between `ARG` and `ENV`?
-5. Why use multi-stage builds?
-6. Why is `COPY .env` a dangerous pattern?
+1. What does `FROM` select?
+2. What is the difference between `RUN` and `CMD`?
+3. Does `EXPOSE` publish a host port?
+4. Why should dependency files be copied before frequently changing source code?
+5. What does the final `.` mean in `docker build -t my-api:1.0 .`?
 
 ## References
 
-- [Dockerfile overview](https://docs.docker.com/build/concepts/dockerfile/)
-- [Dockerfile reference](https://docs.docker.com/learn/content/write-your-first-dockerfile/)
+- [Dockerfile reference](https://docs.docker.com/reference/dockerfile/)
 - [Build context and .dockerignore](https://docs.docker.com/build/concepts/context/)
 - [Build cache](https://docs.docker.com/build/cache/)
-- [Multi-stage builds](https://docs.docker.com/build/building/multi-stage/)
-- [Build secrets](https://docs.docker.com/build/building/secrets/)
-- Codebasics - [Docker Cheat Sheet, page 2](../assets/Introduction-to-Docker.pdf)
-- ByteMonk - [Docker in 2026: layer ordering, non-root users and image hardening](https://youtu.be/aaIw2cXRjEc?si=BdcZ-YfXBOhSMHpt)
+- [Docker build best practices](https://docs.docker.com/build/building/best-practices/)
+- Apna College - [Docker Tutorial for Beginners - Complete One Shot](https://youtu.be/exmSJpJvIPs)
+- Ansh Lamba - [Docker Tutorial (Data Domain Edition)](https://youtu.be/nAHx_uSBfTg)
 
 ---
 
