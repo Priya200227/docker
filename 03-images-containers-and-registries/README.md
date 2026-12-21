@@ -81,7 +81,8 @@ docker push YOUR_USERNAME/my-api:1.0
 | `docker tag my-api:1.0 YOUR_USERNAME/my-api:1.0` | Adds a registry-ready name to the local image. Replace `YOUR_USERNAME` with your Docker Hub username. |
 | `docker push YOUR_USERNAME/my-api:1.0` | Uploads that tagged image to your registry account. |
 
-> [!REMEMBER]
+> [!IMPORTANT]
+> 
 > Build the image first, tag it with your registry username, log in, and then push it. Never include passwords or API keys in an image.
 
 ## Quick self-check
