@@ -166,7 +166,7 @@ By default, this runs `python app.py`. If you run the image with `worker.py` as 
 
 Use exec form (the JSON-array form) for the main process so it receives operating-system signals directly.
 
-![CMD vs ENTRYPOINT diagram](../assets/diagrams/12-cmd-vs-entrypoint.svg).
+![CMD vs ENTRYPOINT diagram](../assets/diagrams/12-cmd-vs-entrypoint.svg)
 
 ## 8. ADD vs COPY
 
