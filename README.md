@@ -27,7 +27,6 @@ A structured Docker learning repository built while studying container fundament
 
 - [Harshita Verma - What Is Docker, Really?](https://youtu.be/wfyTgcmXSgc)
 - [Vishakha Sadhwani - Docker Crash Course for Beginners](https://youtu.be/N0EUVY6EPcA)
-- [Codebasics - Docker Tutorial for Beginners](https://youtu.be/_YEUMen_khg)
 - [Tech With Diego - What Is Docker in 4 Minutes](https://youtu.be/1fL54Q-wa54)
 - [Ansh Lamba - Docker Tutorial (Data Domain Edition)](https://youtu.be/nAHx_uSBfTg) · [Companion GitHub repository](https://github.com/anshlambagit/Docker_Tutorial)
 - [CampusX - Docker for Machine Learning](https://youtu.be/GToyQTGDOS4)
