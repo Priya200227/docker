@@ -49,7 +49,7 @@ The notes are based on your course study, the Docker topic checklist and officia
 
 ## What is intentionally out of scope for now?
 
-These notes focus on local Docker Engine, Docker Desktop and Compose. Advanced topics such as Kubernetes, Swarm, multi-stage production builds, CI/CD pipelines, image signing, SBOMs, advanced Linux capabilities, complex observability and cloud deployment are left for later.
+These notes focus on local Docker Engine, Docker Desktop and Compose. Kubernetes, Swarm, CI/CD pipelines and cloud deployment are intentionally left for later.
 
 ## Learning sources
 
