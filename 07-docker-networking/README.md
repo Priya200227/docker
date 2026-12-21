@@ -40,7 +40,7 @@ For most local Compose applications, the default user-defined bridge network is 
   <figcaption>Bridge is the usual starting point for single-host applications. Host shares the host network namespace, none disables normal networking, and overlay connects workloads across hosts.</figcaption>
 </figure>
 
-**Driver selection:**
+### **Driver selection:**
 - **Bridge:** best default for containers communicating on one Docker host.
 - **Host:** shares the host network namespace on supported Linux setups; normal port publishing is not used.
 - **None:** disables normal container networking (loopback remains).
