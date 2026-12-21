@@ -55,6 +55,33 @@ docker volume ls
 
 The database files remain in `pg-data`. Removing a container and deleting a volume are separate actions.
 
+### A complete named-volume workflow (MySQL example)
+
+The same idea can be demonstrated with a MySQL container. The example uses MySQL's data directory, `/var/lib/mysql`:
+
+```bash
+docker volume create mysql-data
+
+docker run -d --name mysql-db \\
+  -e MYSQL_ROOT_PASSWORD=local-demo-password \\
+  -p 3306:3306 \\
+  -v mysql-data:/var/lib/mysql \\
+  mysql:8.4
+
+docker volume inspect mysql-data
+docker rm -f mysql-db
+```
+
+- `docker volume create mysql-data` creates the Docker-managed volume.
+- `-v mysql-data:/var/lib/mysql` mounts it at the MySQL data directory.
+- `docker volume inspect` displays information about the volume.
+- `docker rm -f mysql-db` removes the container, not the named volume.
+
+You can now run a new MySQL container with the same `-v mysql-data:/var/lib/mysql` mount. It will use the database files already stored in the volume. The password shown is a local learning placeholder, not a production credential.
+
+<figure><img src="./named-volume-workflow.svg" alt="Create a named volume, mount it in a MySQL container, remove the container and reuse the volume" width="100%"></figure>
+
+
 ## 4. Anonymous volume
 
 An anonymous volume is created when a mount is specified without a volume name. For example, `-v /data` asks Docker to create an automatically named volume at `/data` inside the container.
@@ -97,8 +124,12 @@ docker run --rm --tmpfs /tmp nginx:alpine
 | `docker volume create app-data` | Creates a named volume. |
 | `docker volume inspect app-data` | Shows details about a volume. |
 | `docker volume rm app-data` | Deletes the named volume and its stored data. |
+| `docker volume prune` | Removes unused anonymous local volumes by default. |
+| `docker volume prune -a` | Removes all unused local volumes, including named volumes. |
 
 Do not delete a volume unless you are certain its data is no longer needed.
+
+`docker volume prune -a` can delete named volumes that are not currently attached to containers. An unused volume may still contain important database files. Inspect before pruning.
 
 ## 8. Compose volumes
 
