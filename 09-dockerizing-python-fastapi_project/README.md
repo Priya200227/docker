@@ -191,6 +191,8 @@ Create a local `.env` file:
 cp .env.example .env
 ```
 
+This copies the example environment file to your local `.env` file. Put your local development values there. Keep the real `.env` file out of Git.
+
 Do not commit the real `.env` file. The password above is a local learning placeholder, not a production credential. For production, use a proper secret-management mechanism.
 
 ## 8. .dockerignore
@@ -223,12 +225,21 @@ docker compose up --build -d
 docker compose ps
 ```
 
+What each command does:
+
+- `cp .env.example .env` creates your local environment file from the example.
+- `docker compose config` checks the Compose YAML and displays the resolved configuration.
+- `docker compose up --build -d` builds the API image if needed, creates the services and starts them in the background.
+- `docker compose ps` shows the status of the API and database services.
+
 Test from the host:
 
 ```bash
 curl http://localhost:8000/health
 curl http://localhost:8000/db-health
 ```
+
+`curl` sends an HTTP request to the given URL. The first request checks the API process. The second checks whether the API can connect to PostgreSQL.
 
 Follow logs:
 
@@ -237,17 +248,23 @@ docker compose logs -f api
 docker compose logs -f db
 ```
 
+`docker compose logs -f api` follows new output from the API service. `docker compose logs -f db` follows output from the database service. Press Ctrl+C to stop following the logs; this does not stop the containers.
+
 Stop the application:
 
 ```bash
 docker compose down
 ```
 
+This stops and removes the project's containers and network. The named database volume remains, so the database files are kept.
+
 The named volume remains. To delete the database data as well:
 
 ```bash
 docker compose down -v
 ```
+
+The `-v` flag also removes the project's named volume. This deletes the local PostgreSQL data; use it only when you intentionally want to reset the database.
 
 **Warning:** `down -v` deletes the named database volume. Use it only when you intentionally want to discard the local database contents.
 
@@ -261,15 +278,6 @@ docker compose down -v
 - Why the API listens on `0.0.0.0`.
 - Why container startup and database readiness are different.
 - Why `.env` must not be committed or copied into the image.
-
-## 11. Extensions after the base stack works
-
-- Replace the direct DB health query with your SQLAlchemy session/dependency setup.
-- Add Alembic migrations and run migrations as a controlled one-off service/job.
-- Add Redis as a third service.
-- Add pytest and run tests in a dedicated build/test stage.
-- Create a development Compose override with a bind mount and reload.
-- Add image scanning, structured logs and observability.
 
 ## References
 
