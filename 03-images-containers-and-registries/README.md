@@ -85,6 +85,27 @@ docker push YOUR_USERNAME/my-api:1.0
 > 
 > Build the image first, tag it with your registry username, log in, and then push it. Never include passwords or API keys in an image.
 
+### Complete Docker Hub publishing workflow
+
+1. Create a Docker Hub account and a repository under your username. Choose public or private visibility.
+2. Build the image from the folder containing the Dockerfile.
+3. Log in to Docker Hub from the terminal.
+4. Tag the local image using the Docker Hub username/repository/tag format.
+5. Push the tagged image, then verify its tag in Docker Hub.
+
+<figure><img src="./publish-image-to-docker-hub.svg" alt="Build, log in, tag and push a Docker image to Docker Hub" width="100%"></figure>
+
+Commands for the complete workflow:
+
+```bash
+docker build -t my-api:1.0 .
+docker login
+docker tag my-api:1.0 YOUR_USERNAME/my-api:1.0
+docker push YOUR_USERNAME/my-api:1.0
+```
+
+On another machine, download the same image with `docker pull YOUR_USERNAME/my-api:1.0`. Replace `YOUR_USERNAME` with your Docker Hub namespace. The tag operation gives the local image its registry destination name; it does not rebuild the image.
+
 ## Quick self-check
 
 1. What is the difference between an image and a container?
