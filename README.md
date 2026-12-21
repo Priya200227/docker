@@ -4,6 +4,16 @@ A focused beginner learning path for Docker: understand containers, build images
 
 The notes are based on my course study, the Docker topic checklist, and official documentation. The goal is to understand the useful concepts and commands without turning this repository into an advanced production or orchestration manual.
 
+## Complete Docker mind map
+
+The diagram below connects all 11 chapters into one revision map, from Docker fundamentals and image building to container operations, Compose, security and troubleshooting.
+
+<p align="center">
+  <img src="./assets/diagrams/docker-complete-mind-map.svg" alt="Complete Docker learning mind map covering all 11 chapters" width="100%">
+</p>
+
+[Open the SVG mind map](./assets/diagrams/docker-complete-mind-map.svg)
+
 ## Learning path
 
 | Chapter | Topic | What you will learn |
