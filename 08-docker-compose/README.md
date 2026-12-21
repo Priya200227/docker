@@ -16,6 +16,22 @@ Instead of manually running a long command for every container, you describe the
 
 A simple stack might contain an `api` service for FastAPI and a `db` service for PostgreSQL.
 
+### What is a Compose project or stack?
+
+When you run a Compose file, Compose groups the resources for that application into a **Compose project**. A project can include:
+
+- Services, which run as containers.
+- A default project network, allowing services to discover one another by service name.
+- Named volumes declared in the YAML file.
+
+Docker Desktop groups containers from the same Compose project in its Containers/Apps view. Beginner tutorials sometimes call this group the Compose stack.
+
+> [!NOTE]
+>
+> In this repository, **Compose project** means an application described by `docker compose`. The separate command `docker stack deploy` belongs to Docker Swarm and is not needed here.
+
+<figure><img src="./compose-stack-workflow.svg" alt="One Compose project with API and database services, an internal network and a persistent volume" width="100%"></figure>
+
 ## 2. A simple Compose file
 
 ```yaml
@@ -57,6 +73,8 @@ volumes:
 
 Compose creates a project network by default. The API can connect to the database using `db:5432` because `db` is the service name.
 
+The database does not need a published host port for the API to reach it. Containers on the project network communicate using service names and container ports.
+
 <figure><img src="../assets/diagrams/08-fastapi-postgres-compose.svg" alt="FastAPI and PostgreSQL in a Docker Compose project with internal networking and a named volume" width="100%"></figure>
 
 ## 3. Understand the network and volume
@@ -95,6 +113,7 @@ Run these commands from the folder containing `compose.yaml`.
 | `docker compose config` | Checks and displays the combined Compose configuration. |
 | `docker compose up` | Creates and starts the services in the foreground. |
 | `docker compose up -d` | Starts the services in the background. |
+| `docker compose up -d --build` | Builds the services that have a `build` configuration, then starts the project in the background. |
 | `docker compose up --build -d` | Builds images if needed, then starts services in the background. |
 | `docker compose ps` | Shows the services and their current status. |
 | `docker compose logs -f` | Follows logs from all services. |
