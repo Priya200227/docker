@@ -29,7 +29,7 @@ ENV DB_PASSWORD=my-password
 
 Do not copy your real `.env` file into the image either.
 
-For local development, use a Git-ignored `.env` file and pass its values to the container at runtime. The project in Chapter 09 demonstrates this pattern.
+For local development, use a Git-ignored `.env` file and pass its values to the container at runtime. The project in [Chapter 09](../09-dockerizing-python-fastapi_project/README.md) demonstrates this pattern.
 
 ## 3. Run the application as a non-root user
 
