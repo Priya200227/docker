@@ -20,7 +20,7 @@ Containers often need to communicate with a browser or API client, a database, a
 | `host` | On supported Linux setups, the container shares the host network namespace. | A special case when host networking is required. |
 | `none` | Disables normal network connectivity for the container. | A container that should not have normal network access. |
 
-Start with a **user-defined bridge**. It is the most useful network type for your current Docker learning.
+A standard Docker Engine setup includes built-in networks named `bridge`, `host` and `none`. You can see them, along with networks you create, using `docker network ls`. For your own multi-container application, create a user-defined bridge such as `app-net`.
 
 <figure><img src="./docker-network-drivers.svg" alt="Docker bridge, host and none network driver comparison" width="100%"></figure>
 
