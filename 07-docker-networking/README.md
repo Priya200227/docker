@@ -4,71 +4,49 @@
 >
 > **Section:** Docker - Networking
 >
-> **Purpose:** Understand bridge networks, container DNS, host-to-container port publishing, outbound NAT and communication between application services.
+> **Purpose:** Understand how containers communicate, what bridge/host/none networking means, how port publishing works and why containers use service names instead of localhost.
 
 [← Back to Docker Repository](../README.md)
 
 ## 1. Why containers need networks
 
-A container can run an application process in isolation, but applications often need to communicate:
+Containers often need to communicate with a browser or API client, a database, another application container or an external API. Docker networking provides connections between containers, the host and external networks.
 
-- A browser or API client needs to reach a web/API container.
-- A FastAPI container needs to connect to PostgreSQL.
-- An API may need Redis or another internal service.
-- A container may need outbound access to the internet.
+## 2. The three network drivers to know
 
-Docker networking provides virtual networks and rules for connecting containers to one another, to the host and to external systems.
-
-<figure>
-  <img src="../assets/diagrams/06-docker-networking-flow.svg" alt="Docker bridge networking, service DNS, port publishing and outbound NAT" width="100%">
-  <figcaption>Inside a user-defined bridge/Compose network, containers reach services by name; published ports create a host-to-container path.</figcaption>
-</figure>
-
-## 2. Common network drivers
-
-| Driver | Use | Beginner mental model |
+| Driver | Simple meaning | When you might use it |
 |---|---|---|
-| `bridge` | Common single-host networking | Containers on the same user-defined bridge can communicate |
-| `host` | Container shares host network namespace (Linux) | No separate container network stack or port mapping |
-| `none` | Disable container networking | No normal network connectivity |
-| `overlay` | Multi-host/container orchestration networks | Connect services across Docker hosts when the environment supports it |
+| `bridge` | Containers connect through a private network on one Docker host. | Normal local applications and Compose projects. |
+| `host` | On supported Linux setups, the container shares the host network namespace. | A special case when host networking is required. |
+| `none` | Disables normal network connectivity for the container. | A container that should not have normal network access. |
 
-For most local Compose applications, the default user-defined bridge network is enough. Learn bridge networking first; do not start with overlay networking.
+Start with a **user-defined bridge**. It is the most useful network type for your current Docker learning.
 
-<figure>
-  <img src="./docker-network-drivers.svg" alt="Comparison of Docker bridge, host, none and overlay network drivers" width="100%">
-  <figcaption>Bridge is the usual starting point for single-host applications. Host shares the host network namespace, none disables normal networking, and overlay connects workloads across hosts.</figcaption>
-</figure>
+<figure><img src="./docker-network-drivers.svg" alt="Docker bridge, host and none network driver comparison" width="100%"></figure>
 
-### **Driver selection:**
-- **Bridge:** best default for containers communicating on one Docker host.
-- **Host:** shares the host network namespace on supported Linux setups; normal port publishing is not used.
-- **None:** disables normal container networking (loopback remains).
-- **Overlay:** provides multi-host networking, commonly used with Swarm services.
-
-## 3. User-defined bridge networking
-
-Create a network and run two containers on it:
+## 3. Create a bridge network
 
 ```bash
 docker network create app-net
-
 docker run -d --name web --network app-net nginx:alpine
-docker run --rm --network app-net busybox nslookup web
-```
-
-Containers on the same user-defined bridge can resolve one another by container name. Prefer this over hard-coding container IP addresses because container IPs can change when containers are recreated.
-
-Inspect the network:
-
-```bash
 docker network ls
 docker network inspect app-net
-docker network connect app-net <container>
-docker network disconnect app-net <container>
 ```
 
+| Command | Explanation |
+|---|---|
+| `docker network create app-net` | Creates a user-defined bridge network named `app-net`. |
+| `docker run -d --name web --network app-net nginx:alpine` | Starts Nginx in the background and connects it to `app-net`. |
+| `docker network ls` | Lists Docker networks. |
+| `docker network inspect app-net` | Shows details and connected containers for the network. |
+
+Containers attached to the same user-defined bridge can communicate. Docker also provides name-based discovery on user-defined bridge networks.
+
 ## 4. Port publishing: host port vs container port
+
+**Docker does not automatically publish a container port to your host. You must explicitly publish it.**
+
+Example:
 
 ```bash
 docker run -d --name web -p 8080:80 nginx:alpine
@@ -80,84 +58,65 @@ The syntax is:
 -p HOST_PORT:CONTAINER_PORT
 ```
 
-- Host port: `8080` - where the host/browser connects.
-- Container port: `80` - where Nginx listens inside its container.
+- Host port: `8080` - the port your browser connects to on the host.
+- Container port: `80` - the port Nginx listens on inside the container.
+- `-p` asks Docker to forward traffic from the host port to the container port.
 
-Now open `http://localhost:8080` on the host.
+Open `http://localhost:8080` in your browser.
 
-**EXPOSE is not port publishing.** Dockerfile `EXPOSE 80` documents the intended container port. The `-p` option (or Compose `ports`) publishes a port.
+<figure><img src="./docker-port-publishing.svg" alt="Host port 8080 is published and forwarded to port 80 inside the Nginx container" width="100%"></figure>
+
+**Remember:** Dockerfile `EXPOSE 80` documents the intended container port. It does not publish a host port. The `-p` option (or Compose `ports`) publishes the port.
 
 ## 5. localhost inside a container
 
-This is one of the most important Docker networking rules:
+`localhost` always refers to the same network environment where the process is running.
 
-- `localhost` inside a container means that same container.
-- It does not automatically mean the host machine or another container.
-- In Compose, connect to another service using its service name and container port.
+- Inside the API container, `localhost` means the API container itself.
+- It does not automatically mean the host computer.
+- It does not mean another container.
 
-For example, in a Compose project with services `api` and `db`:
-
-```text
-API container -> db:5432
-```
-
-Do not use `localhost:5432` from the API container to reach the database container.
-
-If a container needs to reach a service running on the host, Docker Desktop commonly supports `host.docker.internal`; Linux Engine setups may need explicit host-gateway configuration.
+In Docker Compose, if the database service is named `db`, the API connects to `db:5432`. Here, `db` is the Compose service name and `5432` is PostgreSQL's container port.
 
 ## 6. Bind the application to 0.0.0.0
 
-A web server listening only on `127.0.0.1` inside the container may accept connections only from that container's loopback interface.
-
-For a containerized FastAPI application, use:
+For a containerized FastAPI app, use:
 
 ```bash
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-Then publish a host port:
+- `--host 0.0.0.0` tells Uvicorn to listen on all container network interfaces.
+- `--port 8000` selects the port inside the container.
+- Then publish that port, for example with `-p 8000:8000`.
 
-```bash
-docker run -p 8000:8000 my-api:1.0
-```
+If the app listens only on `127.0.0.1` inside the container, forwarded traffic may not reach it.
 
-- `0.0.0.0`: listen on all container interfaces.
-- `127.0.0.1`: listen only on container loopback.
-- `-p 8000:8000`: forward host port 8000 to container port 8000.
+## 7. What happens underneath?
 
-## 7. What happens underneath? (high-level)
+On a common Linux bridge path:
 
-On common Linux bridge networking paths:
+1. The container has its own network namespace and network interface, often called `eth0`.
+2. A virtual Ethernet pair connects the container to the host bridge.
+3. The bridge forwards traffic between containers on that network.
+4. The host can use NAT for outbound traffic.
+5. Published ports create a forwarding path from a host port to a container port.
 
-1. The container has a network namespace and interface (often named `eth0`).
-2. A virtual Ethernet pair connects the container interface to a host-side bridge.
-3. Containers on the same bridge can communicate through that bridge.
-4. Outbound traffic can be translated (NAT/masquerading) by the host.
-5. Published ports add forwarding rules that allow traffic to reach a container port.
+The exact implementation can differ across Linux, Docker Desktop and rootless networking.
 
-The exact implementation can differ across Docker Desktop, Linux and networking modes. Learn the conceptual path first; then inspect the current host implementation.
+<figure><img src="../assets/diagrams/11-linux-bridge-networking-under-the-hood.svg" alt="Three Docker bridge traffic paths: inbound published port, outbound internet access and internal container communication" width="100%"></figure>
 
+For a simpler overview of how a client reaches an API and database:
 
-<figure>
-  <img src="../assets/diagrams/11-linux-bridge-networking-under-the-hood.svg" alt="Linux Docker bridge networking showing container network namespaces, eth0 interfaces, virtual Ethernet pairs, bridge switching, host NAT and published-port forwarding" width="100%">
-  <figcaption>High-level Linux networking path: veth pairs connect container interfaces to the bridge; host packet rules handle outbound masquerading and published-port forwarding. Exact implementation varies by platform and network mode.</figcaption>
-</figure>
-
-### Read the diagram in three paths
-
-1. **Inbound published traffic:** browser → host port 8080 → host forwarding/DNAT rules → Docker bridge → host-side veth → container `eth0` → application listening on `0.0.0.0:8000`.
-2. **Outbound traffic:** application → container `eth0` → veth pair → bridge → host masquerading/SNAT → host network interface → Internet.
-3. **Container-to-container traffic:** containers on the same user-defined bridge communicate through that bridge. In Compose, service-name DNS (for example, `db`) resolves the destination container; publishing a host port is not required for this internal connection.
-
-The drawing represents a common Linux bridge setup. Docker Desktop adds a VM boundary, and firewall backends/rootless networking can change the plumbing.
+<figure><img src="../assets/diagrams/06-docker-networking-flow.svg" alt="Browser reaches the API through a published host port while API and database communicate over an internal bridge network" width="100%"></figure>
 
 ## Quick self-check
 
-1. Why does `localhost` from the API container not reach the DB container?
+1. What is the difference between bridge, host and none?
 2. What does `-p 8080:80` mean?
-3. Why does a server need to bind to `0.0.0.0` inside a container?
-4. What benefit does a user-defined bridge provide over hard-coded container IPs?
-5. Does `EXPOSE` publish a host port?
+3. Does `EXPOSE` publish a port?
+4. Why does the API container use `db:5432` instead of `localhost:5432`?
+5. Why should a containerized API listen on `0.0.0.0`?
 
 ## References
 
@@ -165,8 +124,8 @@ The drawing represents a common Linux bridge setup. Docker Desktop adds a VM bou
 - [Docker bridge networks](https://docs.docker.com/engine/network/drivers/bridge/)
 - [Compose networking](https://docs.docker.com/compose/how-tos/networking/)
 - KodeKloud - [How Docker Networking Actually Works](https://youtu.be/W7X6u2BGVRY)
-- Ansh Lamba - [Docker Tutorial, networking and microservices project](https://youtu.be/nAHx_uSBfTg?si=Q2LEJ3WT9_sAtcnd)
+- Ansh Lamba - [Docker Tutorial (Data Domain Edition)](https://youtu.be/nAHx_uSBfTg)
 
 ---
 
-**← Previous** [Volumes and Storage](../06-volumes-and-storage/README.md) | **Next →** [Docker Compose](../08-docker-compose/README.md)
+**← Previous** [Docker Storage](../06-docker-storage/README.md) | **Next →** [Docker Compose](../08-docker-compose/README.md)

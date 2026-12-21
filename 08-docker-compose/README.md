@@ -4,43 +4,19 @@
 >
 > **Section:** Docker - Docker Compose
 >
-> **Purpose:** Define and run multi-container applications using Compose services, networks, volumes, environment variables, healthchecks and dependency conditions.
+> **Purpose:** Define an application and its database together in one YAML file, then start and stop the services with a few Compose commands.
 
 [← Back to Docker Repository](../README.md)
 
 ## 1. What is Docker Compose?
 
-Docker Compose is a tool for defining and running a multi-container application from a YAML file, commonly named `compose.yaml` (yet another markup language)
+Docker Compose is a tool for defining and running a multi-container application using a YAML file, usually named `compose.yaml`.
 
-Instead of running several long `docker run` commands manually, define the application services, networks, volumes, environment and startup relationships once.
+Instead of manually running a long command for every container, you describe the services, ports, environment variables, networks and volumes in one file.
 
-Typical stack:
+A simple stack might contain an `api` service for FastAPI and a `db` service for PostgreSQL.
 
-- `api`: FastAPI application.
-- `db`: PostgreSQL database.
-- `cache`: Redis cache.
-
-<figure>
-  <img src="../assets/diagrams/07-docker-compose-architecture.svg" alt="Docker Compose services with shared network, service name DNS and volumes" width="100%">
-</figure>
-
-## 2. Core Compose vocabulary
-
-| Key | Meaning |
-|---|---|
-| `services` | Containers that make up the application |
-| `image` | Image to run |
-| `build` | Build an image from a Dockerfile/context |
-| `ports` | Publish host-to-container ports |
-| `environment` | Set environment variables in the container |
-| `env_file` | Load variables from a file into a container |
-| `volumes` | Mount named volumes or host paths |
-| `networks` | Define networks for service communication |
-| `depends_on` | Declare startup/shutdown dependency ordering |
-| `healthcheck` | Define a health probe for a service |
-| `restart` | Configure restart policy |
-
-## 3. Example: API + Redis
+## 2. A simple Compose file
 
 ```yaml
 services:
@@ -49,149 +25,101 @@ services:
     ports:
       - "8000:8000"
     environment:
-      REDIS_HOST: redis
-      REDIS_PORT: "6379"
+      DB_HOST: db
+      DB_PORT: "5432"
     depends_on:
-      redis:
-        condition: service_healthy
+      - db
 
-  redis:
-    image: redis:7-alpine
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: app_db
+      POSTGRES_USER: app_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
-      - redis-data:/data
+      - postgres-data:/var/lib/postgresql/data
 
 volumes:
-  redis-data:
+  postgres-data:
 ```
 
-Key observations:
+### Understand the main keys
 
-- Compose creates a default project network automatically.
-- The API connects to Redis using `redis:6379`, not `localhost:6379`.
-- Redis data is mounted to a named volume.
-- No host port is published for Redis because the browser does not need direct access to it.
-- The healthcheck tests that Redis responds to a ping.
+| Key | What it means |
+|---|---|
+| `services` | Lists the containers that make up the application. |
+| `build: .` | Builds the API image using the Dockerfile in the current folder. |
+| `image` | Selects an existing image, here PostgreSQL. |
+| `ports` | Publishes a host port to a container port. |
+| `environment` | Sets environment variables inside that service. |
+| `depends_on` | Declares that one service should start before another. |
+| `volumes` | Mounts persistent storage into a service. |
 
-<figure>
-  <img src="./docker-compose-app-db-cache-architecture.svg" alt="Docker Compose architecture with application, MySQL database and Redis cache services on a shared network, with a named database volume" width="100%">
-  <figcaption>Compose defines the services together. The application reaches the database and cache by service name; the database stores files in a named volume.</figcaption>
-</figure>
+Compose creates a project network by default. The API can connect to the database using `db:5432` because `db` is the service name.
 
-#### **Read the architecture:**
+<figure><img src="../assets/diagrams/08-fastapi-postgres-compose.svg" alt="FastAPI and PostgreSQL in a Docker Compose project with internal networking and a named volume" width="100%"></figure>
 
-- The host publishes only the application port for browser/client access.
-- The application container connects to the database at `db:3306` and Redis at `redis:6379`.
-- The named volume is mounted into the database service, not into the application.
-- The application should declare `depends_on` for the services it actually needs. Use healthchecks when it must wait for readiness.
+## 3. Understand the network and volume
 
-## 4. depends_on does not always mean ready
+- The browser connects to the API at `localhost:8000` because the API port is published.
+- The API connects to PostgreSQL at `db:5432` inside the Compose network.
+- The database does not need a published host port for the API to reach it.
+- The named volume `postgres-data` keeps PostgreSQL files when the database container is replaced.
 
-A simple dependency:
+For storage details, see [Chapter 06 - Docker Storage](../06-docker-storage/README.md). For the complete FastAPI project, see [Chapter 09](../09-dockerizing-python-fastapi_project/README.md).
 
-```yaml
-depends_on:
-  - db
-```
+## 4. A note about depends_on
 
-controls start order, but it does not wait until the database is ready to accept queries.
+`depends_on` controls the order in which Compose starts services. By itself, it does **not** guarantee that the database is ready to accept queries.
 
-Use a healthcheck and a readiness condition when the dependent service requires the dependency to be healthy:
-
-```yaml
-depends_on:
-  db:
-    condition: service_healthy
-```
-
-This works only when the database service defines a meaningful `healthcheck`.
-
-Even with healthchecks, applications should handle transient failures and reconnect/retry safely. Healthchecks are not a replacement for resilient application logic.
+A database healthcheck can let Compose wait until the database reports healthy. The practical project in Chapter 09 demonstrates this. Even then, an application should handle a database that temporarily becomes unavailable.
 
 ## 5. Environment variables and .env
 
-Use a local `.env` file for development values and keep it out of Git:
+A local `.env` file can provide values used by Compose:
 
-```text
-REDIS_HOST=redis
-POSTGRES_USER=app_user
-POSTGRES_PASSWORD=local_dev_password
-POSTGRES_DB=app_db
+```dotenv
+POSTGRES_PASSWORD=change_this_local_password
 ```
 
-Copy the committed template:
-
-```bash
-cp .env.example .env
-```
-
-Compose can use `.env` values for variable interpolation:
-
-```yaml
-environment:
-  POSTGRES_USER: ${POSTGRES_USER}
-  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-  POSTGRES_DB: ${POSTGRES_DB}
-```
-
-To load a file directly into a container, use `env_file:`. These are related but distinct mechanisms: Compose interpolation values are not automatically injected into a container unless they are referenced or configured.
-
-Do not commit real secrets. For sensitive production values, use a secret-management mechanism rather than treating a plaintext local `.env` file as a production secret store.
+- Compose can read the file for variable substitution such as `${POSTGRES_PASSWORD}` in `compose.yaml`.
+- A variable is passed into a container only when the Compose file references it under `environment` or uses `env_file`.
+- Keep your real `.env` file out of Git. Do not commit real passwords or API keys.
 
 ## 6. Common Compose commands
 
-```bash
-docker compose config             # Validate/render merged config
-docker compose up                 # Start services in foreground
-docker compose up -d              # Start in background
-docker compose up --build -d      # Build images and start
-docker compose ps                 # Service status
-docker compose logs -f            # Follow logs for all services
-docker compose logs -f api        # Follow one service
-docker compose exec api sh        # Shell in running service
-docker compose restart api        # Restart one service
-docker compose down               # Remove containers and networks
-docker compose down -v            # Also delete named volumes (destructive)
-```
+Run these commands from the folder containing `compose.yaml`.
 
-## 7. Compose networking
-
-Services on the default Compose network can reach each other by service name. Use the destination service's **container port**, not its published host port.
-
-Example:
-
-- Browser → `localhost:8000` (host port published for API).
-- API container → `db:5432` (internal service-to-service address).
-- API container → `redis:6379` (internal service-to-service address).
-
-## 8. When to use multiple Compose files
-
-For a learning project, one `compose.yaml` is enough. Later, you may use an override file for development-only configuration or a separate file for optional services.
-
-Avoid adding file complexity before you understand the single-file service/network/volume model.
+| Command | Explanation |
+|---|---|
+| `docker compose config` | Checks and displays the combined Compose configuration. |
+| `docker compose up` | Creates and starts the services in the foreground. |
+| `docker compose up -d` | Starts the services in the background. |
+| `docker compose up --build -d` | Builds images if needed, then starts services in the background. |
+| `docker compose ps` | Shows the services and their current status. |
+| `docker compose logs -f` | Follows logs from all services. |
+| `docker compose logs -f api` | Follows logs only from the API service. |
+| `docker compose exec api sh` | Opens a shell inside the running API service container. |
+| `docker compose down` | Stops and removes the project's containers and network. Named volumes are kept by default. |
+| `docker compose down -v` | Also removes the project's named volumes. This deletes stored database data. |
 
 ## Quick self-check
 
 1. What problem does Compose solve?
-2. What does Compose create by default for a project?
-3. Why should the API use `db` rather than `localhost`?
-4. What is the difference between `environment` and `env_file`?
-5. Why does `depends_on` need a healthcheck for readiness?
-6. What data does `docker compose down -v` remove?
+2. What is a service in Compose?
+3. Why does the API use `db` rather than `localhost`?
+4. What does a named volume do?
+5. What is the difference between `docker compose up` and `docker compose up -d`?
+6. What does `docker compose down -v` delete?
 
 ## References
 
 - [Docker Compose overview](https://docs.docker.com/compose/)
 - [Compose getting started](https://docs.docker.com/compose/gettingstarted/)
 - [Compose networking](https://docs.docker.com/compose/how-tos/networking/)
-- [Control startup order](https://docs.docker.com/compose/how-tos/startup-order/)
-- [Set environment variables](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/)
-- Codebasics - [Docker Tutorial, Compose chapter and cheatsheet page 3](docker-cheatsheet-codebasics.pdf)
-- Ansh Lamba - [Docker Tutorial, Compose project](https://youtu.be/nAHx_uSBfTg?si=XXBfZ2xVt3oazKHa)
+- [Compose environment variables](https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/)
+- Apna College - [Docker Tutorial for Beginners - Complete One Shot](https://youtu.be/exmSJpJvIPs)
+- Ansh Lamba - [Docker Tutorial (Data Domain Edition)](https://youtu.be/nAHx_uSBfTg)
 
 ---
 
