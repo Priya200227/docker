@@ -68,7 +68,3 @@ For lifecycle commands, see [Chapter 05](../05-docker-cli-and-container-lifecycl
 - [Docker build context](https://docs.docker.com/build/concepts/context/)
 - Cloud X Berry - [Docker tutorial and troubleshooting](https://youtu.be/Xo6EKx78swI)
 - Apna College - [Docker Tutorial for Beginners - Complete One Shot](https://youtu.be/exmSJpJvIPs)
-
----
-
-**← Previous** [Docker Security Basics](../10-security-and-best-practices/README.md)
