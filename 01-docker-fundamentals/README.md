@@ -11,7 +11,7 @@
 
 ## 1. What is Docker?
 
-Docker is a platform and toolset for building, distributing and running applications in containers.
+Docker is a platform and toolset for building, distributing, and running applications inside lightweight, portable units called containers.
 
 A container packages an application process with the user-space files and dependencies it needs. Docker makes that runtime environment reproducible across a developer laptop, test system and server.
 
