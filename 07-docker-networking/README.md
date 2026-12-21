@@ -12,17 +12,46 @@
 
 Containers often need to communicate with a browser or API client, a database, another application container or an external API. Docker networking provides connections between containers, the host and external networks.
 
-## 2. The three network drivers to know
+## 2. Docker's built-in networks and drivers
 
-| Driver | Simple meaning | When you might use it |
+On a standard Docker Engine installation, `docker network ls` shows three built-in networks:
+
+```bash
+docker network ls
+```
+
+| Network name | Driver shown by Docker | Simple meaning |
 |---|---|---|
-| `bridge` | Containers connect through a private network on one Docker host. | Normal local applications and Compose projects. |
-| `host` | On supported Linux setups, the container shares the host network namespace. | A special case when host networking is required. |
-| `none` | Disables normal network connectivity for the container. | A container that should not have normal network access. |
+| `bridge` | `bridge` | Default private bridge network on one Docker host. |
+| `host` | `host` | Uses the host network namespace on supported Linux systems. |
+| `none` | `null` | Disables normal external/container network connectivity. |
 
-A standard Docker Engine setup includes built-in networks named `bridge`, `host` and `none`. You can see them, along with networks you create, using `docker network ls`. For your own multi-container application, create a user-defined bridge such as `app-net`.
+The `none` network's driver is displayed as `null` in the CLI output. `none` is the network name; `null` is the driver label shown in the list.
 
-<figure><img src="./docker-network-drivers.svg" alt="Docker bridge, host and none network driver comparison" width="100%"></figure>
+A **network driver** defines how a Docker network provides connectivity. The network is the named network object; the driver supplies its networking behaviour.
+
+<figure><img src="./docker-network-drivers.svg" alt="Docker built-in bridge, host and none networks and their network drivers" width="100%"></figure>
+
+### Bridge
+
+- The `bridge` driver connects containers through a private virtual network on one Docker host.
+- When you create a network without specifying a driver, Docker uses `bridge` by default.
+- For your own application, a **user-defined bridge** is generally better than relying on the default bridge.
+- Containers on a user-defined bridge can discover each other by container name. They do not need published host ports to communicate with each other.
+
+### Host
+
+- On supported Linux systems, the container shares the host's network namespace.
+- It does not get a separate container network IP in this mode.
+- Port publishing with `-p` is not used in host network mode.
+
+### None
+
+- The container is isolated from normal external networking.
+- It has loopback networking for communication within itself.
+- Use this only when the container does not need normal network access.
+
+Overlay, macvlan and other drivers exist, but they are not needed for your current single-machine Docker and Compose learning.
 
 ## 3. Create a bridge network
 
@@ -42,6 +71,36 @@ docker network inspect app-net
 
 Containers attached to the same user-defined bridge can communicate. Docker also provides name-based discovery on user-defined bridge networks.
 
+### Network creation workflow
+
+```bash
+docker network create --driver bridge app-net
+docker run -d --name db --network app-net postgres:16-alpine
+docker run -d --name api --network app-net -p 8000:8000 my-api:1.0
+docker network inspect app-net
+```
+
+- First create the network.
+- Start each container with `--network app-net` so both join the same network.
+- The API can reach the database at `db:5432` by its container name and database container port.
+- Publish the API port only because a browser/host client needs to reach it. The database does not need a published host port for API-to-database traffic.
+
+The database command above illustrates the network attachment; a real PostgreSQL container also needs its required environment variables and persistent storage.
+
+<figure><img src="./network-creation-workflow.svg" alt="Create a user-defined bridge network, connect API and database containers and inspect the network" width="100%"></figure>
+
+### Attach an existing container
+
+```bash
+docker network connect app-net existing-container
+docker network disconnect app-net existing-container
+```
+
+- `docker network connect` attaches an existing container to the network.
+- `docker network disconnect` detaches it.
+
+To remove an unused custom network, use `docker network rm app-net`. To remove all unused custom networks, use `docker network prune`; inspect first because containers cannot use a network after it is removed.
+
 ## 4. Port publishing: host port vs container port
 
 **Docker does not automatically publish a container port to your host. You must explicitly publish it.**
@@ -57,6 +116,8 @@ The syntax is:
 ```text
 -p HOST_PORT:CONTAINER_PORT
 ```
+
+`-d` and `-p` are different flags: `-d` runs detached, while `-p` publishes a host port. The compact `-dp` form combines them; it is shorthand for `-d -p`, not a separate networking mode.
 
 - Host port: `8080` - the port your browser connects to on the host.
 - Container port: `80` - the port Nginx listens on inside the container.
